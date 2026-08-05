@@ -2,7 +2,8 @@
 
 import { m } from "framer-motion";
 import Image from "next/image";
-import Link from "next/link";
+import SketchButton from "./SketchButton";
+import { settle } from "@/lib/motion";
 import {
   DoodleStar,
   DoodleSparkle,
@@ -12,7 +13,7 @@ import {
 
 export default function Hero() {
   return (
-    <section className="relative min-h-[92vh] flex items-center overflow-hidden px-6 md:px-12 lg:px-20 pt-20">
+    <section className="relative min-h-hero flex items-center overflow-hidden px-6 md:px-12 lg:px-20 pt-20">
       {/* Scattered notebook doodles in background */}
       <div
         className="absolute top-24 right-[12%] pointer-events-none select-none hidden md:block"
@@ -59,7 +60,7 @@ export default function Hero() {
                   boxShadow: "5px 5px 12px rgba(0,0,0,0.18)",
                   y: -2,
                 }}
-                transition={{ duration: 0.2 }}
+                transition={settle}
               >
                 {/* Tape on sticky note */}
                 <div
@@ -85,8 +86,10 @@ export default function Hero() {
 
             {/* Big heading */}
             <div>
+              {/* Tracking and leading come from the h1 rule in globals.css —
+                  they're tied to this size, not sprinkled per-component. */}
               <h1
-                className="text-ink leading-[1.05] tracking-tight"
+                className="text-ink"
                 style={{
                   fontFamily: '"Caveat", cursive',
                   fontWeight: 700,
@@ -128,43 +131,10 @@ export default function Hero() {
               flip through it.
             </p>
 
-            {/* CTA Buttons */}
+            {/* CTA Buttons — the two tilt opposite ways so the pair reads as
+                hand-placed rather than stamped */}
             <div className="flex flex-wrap gap-4 pt-2">
-              {/* Primary: See My Work */}
-              <Link
-                href="#projects"
-                className="inline-flex items-center gap-2 px-7 py-3.5 cursor-pointer select-none no-underline"
-                style={{
-                  fontFamily: '"Patrick Hand", cursive',
-                  fontSize: "1.2rem",
-                  backgroundColor: "#1a1a1a",
-                  color: "#fdfcf8",
-                  border: "2.5px solid #1a1a1a",
-                  borderRadius: "6px",
-                  boxShadow: "4px 4px 0px #1a1a1a",
-                  transition: "all 0.15s ease",
-                }}
-                onMouseEnter={(e) => {
-                  const el = e.currentTarget;
-                  el.style.boxShadow = "6px 6px 0px #1a1a1a";
-                  el.style.transform = "translateY(-3px) rotate(-0.5deg)";
-                }}
-                onMouseLeave={(e) => {
-                  const el = e.currentTarget;
-                  el.style.boxShadow = "4px 4px 0px #1a1a1a";
-                  el.style.transform = "translateY(0) rotate(0)";
-                }}
-                onMouseDown={(e) => {
-                  const el = e.currentTarget;
-                  el.style.boxShadow = "1px 1px 0px #1a1a1a";
-                  el.style.transform = "translate(2px, 2px)";
-                }}
-                onMouseUp={(e) => {
-                  const el = e.currentTarget;
-                  el.style.boxShadow = "6px 6px 0px #1a1a1a";
-                  el.style.transform = "translateY(-3px) rotate(-0.5deg)";
-                }}
-              >
+              <SketchButton href="#projects" variant="primary" tilt={-0.5}>
                 See My Work
                 <svg
                   width="20"
@@ -172,6 +142,7 @@ export default function Hero() {
                   viewBox="0 0 28 14"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
                 >
                   <path
                     d="M2 10 C6 8, 10 12, 14 7 C16 5, 20 6, 22 7"
@@ -187,50 +158,11 @@ export default function Hero() {
                     strokeLinejoin="round"
                   />
                 </svg>
-              </Link>
+              </SketchButton>
 
-              {/* Secondary: Resume */}
-              <a
-                href="/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-7 py-3.5 cursor-pointer select-none no-underline"
-                style={{
-                  fontFamily: '"Patrick Hand", cursive',
-                  fontSize: "1.2rem",
-                  backgroundColor: "#fdfcf8",
-                  color: "#1a1a1a",
-                  border: "2.5px solid #1a1a1a",
-                  borderRadius: "6px",
-                  boxShadow: "4px 4px 0px #1a1a1a",
-                  transition: "all 0.15s ease",
-                }}
-                onMouseEnter={(e) => {
-                  const el = e.currentTarget;
-                  el.style.boxShadow = "6px 6px 0px #1a1a1a";
-                  el.style.transform = "translateY(-3px) rotate(0.5deg)";
-                  el.style.backgroundColor = "#fff9c4";
-                }}
-                onMouseLeave={(e) => {
-                  const el = e.currentTarget;
-                  el.style.boxShadow = "4px 4px 0px #1a1a1a";
-                  el.style.transform = "translateY(0) rotate(0)";
-                  el.style.backgroundColor = "#fdfcf8";
-                }}
-                onMouseDown={(e) => {
-                  const el = e.currentTarget;
-                  el.style.boxShadow = "1px 1px 0px #1a1a1a";
-                  el.style.transform = "translate(2px, 2px)";
-                }}
-                onMouseUp={(e) => {
-                  const el = e.currentTarget;
-                  el.style.boxShadow = "6px 6px 0px #1a1a1a";
-                  el.style.transform = "translateY(-3px) rotate(0.5deg)";
-                  el.style.backgroundColor = "#fff9c4";
-                }}
-              >
+              <SketchButton href="/resume.pdf" newTab tilt={0.5}>
                 Resume 📄
-              </a>
+              </SketchButton>
             </div>
 
             {/* Doodle arrow pointing to cards */}
@@ -288,7 +220,7 @@ export default function Hero() {
                 boxShadow: "8px 8px 0px #1a1a1a",
                 y: -3,
               }}
-              transition={{ duration: 0.2 }}
+              transition={settle}
             >
               {/* Tape strips holding the card */}
               <div

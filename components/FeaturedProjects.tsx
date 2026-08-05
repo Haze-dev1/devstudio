@@ -1,9 +1,10 @@
 "use client";
 
 import { m } from "framer-motion";
-import Link from "next/link";
 import { featuredProjects } from "@/lib/projects";
 import SketchCard from "./SketchCard";
+import SketchButton from "./SketchButton";
+import { settle } from "@/lib/motion";
 import { DoodleStar, DoodleSparkle, DoodleSquiggle } from "./Doodles";
 
 export default function FeaturedProjects() {
@@ -36,7 +37,7 @@ export default function FeaturedProjects() {
           <m.div
             className="inline-block mb-5"
             whileHover={{ rotate: 0, y: -2 }}
-            transition={{ duration: 0.2 }}
+            transition={settle}
           >
             <div
               className="relative px-4 py-2"
@@ -140,54 +141,20 @@ export default function FeaturedProjects() {
 
         {/* ─── "See the full notebook" Button ─── */}
         <div className="text-center">
-          <Link
-            href="/projects"
-            className="relative inline-flex items-center gap-3 px-8 py-4 cursor-pointer select-none group no-underline"
-            style={{
-              fontFamily: '"Patrick Hand", cursive',
-              fontSize: "1.3rem",
-              backgroundColor: "#fdfcf8",
-              color: "#1a1a1a",
-              border: "2.5px solid #1a1a1a",
-              borderRadius: "6px",
-              boxShadow: "4px 4px 0px #1a1a1a",
-              transition: "all 0.15s ease",
-            }}
-            onMouseEnter={(e) => {
-              const el = e.currentTarget;
-              el.style.boxShadow = "6px 6px 0px #1a1a1a";
-              el.style.transform = "translateY(-3px) rotate(-0.5deg)";
-              el.style.backgroundColor = "#fff9c4";
-            }}
-            onMouseLeave={(e) => {
-              const el = e.currentTarget;
-              el.style.boxShadow = "4px 4px 0px #1a1a1a";
-              el.style.transform = "translateY(0) rotate(0)";
-              el.style.backgroundColor = "#fdfcf8";
-            }}
-            onMouseDown={(e) => {
-              const el = e.currentTarget;
-              el.style.boxShadow = "1px 1px 0px #1a1a1a";
-              el.style.transform = "translate(2px, 2px)";
-            }}
-            onMouseUp={(e) => {
-              const el = e.currentTarget;
-              el.style.boxShadow = "6px 6px 0px #1a1a1a";
-              el.style.transform = "translateY(-3px) rotate(-0.5deg)";
-              el.style.backgroundColor = "#fff9c4";
-            }}
-          >
+          <SketchButton href="/projects" size="lg" className="gap-3">
             {/* Pushpin emoji */}
             <span className="text-lg">📌</span>
             See the full notebook
-            {/* Hand-drawn arrow */}
+            {/* The arrow leans toward where the button is taking you — the
+                in-between frames point at the outcome */}
             <svg
               width="28"
               height="14"
               viewBox="0 0 32 14"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              className="transition-transform duration-200 group-hover:translate-x-1"
+              className="transition-transform duration-200 ease-sketch-out group-hover:translate-x-1"
+              aria-hidden="true"
             >
               <path
                 d="M2 7 C6 5, 10 9, 14 7 C18 5, 22 8, 25 7"
@@ -207,7 +174,7 @@ export default function FeaturedProjects() {
             <span className="absolute -top-3 -right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
               <DoodleSparkle size={14} color="#1a1a1a" delay={0} />
             </span>
-          </Link>
+          </SketchButton>
 
           {/* Handwritten note below the button */}
           <p

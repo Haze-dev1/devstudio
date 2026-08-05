@@ -1,6 +1,7 @@
 "use client";
 
 import { m } from "framer-motion";
+import { press, settle } from "@/lib/motion";
 import { DoodleStar, DoodleSparkle, DoodleSquiggle } from "./Doodles";
 
 const socials = [
@@ -176,18 +177,22 @@ export default function Contact() {
                 borderRadius: "20px",
                 boxShadow: "3px 3px 0px #1a1a1a",
                 transform: `rotate(${social.rotation}deg)`,
-                transition: "all 0.2s ease",
+                WebkitTapHighlightColor: "transparent",
+                touchAction: "manipulation",
               }}
               whileHover={{
                 boxShadow: "6px 6px 0px #1a1a1a",
                 y: -4,
                 rotate: 0,
                 backgroundColor: social.stickyColor,
+                transition: settle,
               }}
               whileTap={{
                 boxShadow: "1px 1px 0px #1a1a1a",
                 y: 2,
                 x: 2,
+                rotate: 0,
+                transition: press,
               }}
             >
               {/* Icon */}
@@ -211,8 +216,8 @@ export default function Contact() {
                 viewBox="0 0 28 12"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
-                className="opacity-0 group-hover:opacity-60 -translate-x-1 group-hover:translate-x-0"
-                style={{ transition: "all 0.2s ease" }}
+                className="opacity-0 group-hover:opacity-60 -translate-x-1 group-hover:translate-x-0 transition-[opacity,transform] duration-200 ease-sketch-out"
+                aria-hidden="true"
               >
                 <path
                   d="M1 6 C5 5, 10 7, 16 6 C18 5.5, 20 6, 22 6"
@@ -259,7 +264,7 @@ export default function Contact() {
               boxShadow: "6px 6px 0px #1a1a1a",
               y: -2,
             }}
-            transition={{ duration: 0.2 }}
+            transition={settle}
           >
             {/* Tape strip */}
             <div
@@ -328,14 +333,6 @@ export default function Contact() {
               }}
             />
           </div>
-
-          <p
-            className="text-ink-faded"
-            style={{
-              fontFamily: '"Caveat", cursive',
-              fontSize: "1.15rem",
-            }}
-          ></p>
 
           {/* Little stars at the bottom */}
           <div className="flex items-center justify-center gap-3 mt-3 opacity-40">

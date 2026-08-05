@@ -1,11 +1,15 @@
 "use client";
 
-import { motion } from "framer-motion";
+// `m` rather than `motion`: the app wraps everything in LazyMotion, and the full
+// `motion` component drags the entire feature bundle back in, undoing it.
+import { m } from "framer-motion";
 import Link from "next/link";
 import { allProjects } from "@/lib/projects";
 import SketchCard from "@/components/SketchCard";
+import SketchButton from "@/components/SketchButton";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { settle } from "@/lib/motion";
 import {
   DoodleStar,
   DoodleSparkle,
@@ -18,21 +22,20 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.2,
+      staggerChildren: 0.08,
+      delayChildren: 0.15,
     },
   },
 };
 
+// Cards settle into place rather than easing to a stop on a fixed clock — the
+// same critically damped spring the rest of the page uses.
 const itemVariants = {
   hidden: { opacity: 0, y: 40 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: {
-      duration: 0.5,
-      ease: [0.25, 0.1, 0.25, 1],
-    },
+    transition: settle,
   },
 };
 
@@ -77,49 +80,17 @@ export default function ProjectsPage() {
 
         <div className="relative z-10 max-w-5xl mx-auto">
           {/* ─── Back Button (sketch style) ─── */}
-          <motion.div
+          {/*
+            The way out is the first thing on the page and it tips left, the
+            direction it takes you — the exit mirrors the path you came in on.
+          */}
+          <m.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.4, ease: "easeOut" }}
+            transition={settle}
             className="mb-10"
           >
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 px-5 py-2.5 cursor-pointer select-none no-underline"
-              style={{
-                fontFamily: '"Patrick Hand", cursive',
-                fontSize: "1.1rem",
-                backgroundColor: "#fdfcf8",
-                color: "#1a1a1a",
-                border: "2.5px solid #1a1a1a",
-                borderRadius: "6px",
-                boxShadow: "3px 3px 0px #1a1a1a",
-                transition: "all 0.15s ease",
-              }}
-              onMouseEnter={(e) => {
-                const el = e.currentTarget;
-                el.style.boxShadow = "5px 5px 0px #1a1a1a";
-                el.style.transform = "translateY(-2px) rotate(-0.5deg)";
-                el.style.backgroundColor = "#fff9c4";
-              }}
-              onMouseLeave={(e) => {
-                const el = e.currentTarget;
-                el.style.boxShadow = "3px 3px 0px #1a1a1a";
-                el.style.transform = "translateY(0) rotate(0)";
-                el.style.backgroundColor = "#fdfcf8";
-              }}
-              onMouseDown={(e) => {
-                const el = e.currentTarget;
-                el.style.boxShadow = "1px 1px 0px #1a1a1a";
-                el.style.transform = "translate(1px, 1px)";
-              }}
-              onMouseUp={(e) => {
-                const el = e.currentTarget;
-                el.style.boxShadow = "5px 5px 0px #1a1a1a";
-                el.style.transform = "translateY(-2px) rotate(-0.5deg)";
-                el.style.backgroundColor = "#fff9c4";
-              }}
-            >
+            <SketchButton href="/" size="sm" tilt={-0.5}>
               {/* Hand-drawn left arrow */}
               <svg
                 width="22"
@@ -127,6 +98,7 @@ export default function ProjectsPage() {
                 viewBox="0 0 28 12"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
               >
                 <path
                   d="M27 6 C23 7, 18 5, 12 6 C10 6.5, 8 6, 6 6"
@@ -143,27 +115,23 @@ export default function ProjectsPage() {
                 />
               </svg>
               Back to notebook
-            </Link>
-          </motion.div>
+            </SketchButton>
+          </m.div>
 
           {/* ─── Page Header (notebook chapter page) ─── */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+            transition={settle}
             className="text-center mb-16"
           >
             {/* Chapter sticky note */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, rotate: -5, scale: 0.8 }}
               animate={{ opacity: 1, rotate: -2, scale: 1 }}
-              transition={{
-                delay: 0.15,
-                duration: 0.5,
-                type: "spring",
-                stiffness: 150,
-                damping: 12,
-              }}
+              // A sticky note being pressed down onto the page earns a little
+              // overshoot — this is the one place the bounce is physical.
+              transition={{ type: "spring", bounce: 0.25, duration: 0.45, delay: 0.15 }}
               className="inline-block mb-5 px-5 py-2.5"
               style={{
                 backgroundColor: "#e3f2fd",
@@ -192,7 +160,7 @@ export default function ProjectsPage() {
               >
                 📓 the full collection
               </span>
-            </motion.div>
+            </m.div>
 
             {/* Page title */}
             <h1
@@ -201,7 +169,6 @@ export default function ProjectsPage() {
                 fontFamily: '"Caveat", cursive',
                 fontWeight: 700,
                 fontSize: "clamp(2.5rem, 6vw, 4rem)",
-                letterSpacing: "-0.01em",
               }}
             >
               All Projects <span className="inline-block">🗂️</span>
@@ -226,10 +193,10 @@ export default function ProjectsPage() {
             </p>
 
             {/* Stats bar (notebook-style) */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.35, duration: 0.5, ease: "easeOut" }}
+              transition={{ ...settle, delay: 0.35 }}
               className="mt-8 inline-flex items-center gap-4 px-6 py-3"
               style={{
                 backgroundColor: "white",
@@ -298,8 +265,8 @@ export default function ProjectsPage() {
                   {allProjects.filter((p) => p.featured).length} featured
                 </span>
               </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
 
           {/* ─── Torn paper edge before grid ─── */}
           <div
@@ -314,23 +281,23 @@ export default function ProjectsPage() {
           />
 
           {/* ─── Project Grid (staggered notebook pages) ─── */}
-          <motion.div
+          <m.div
             variants={containerVariants}
             initial="hidden"
             animate="visible"
             className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12"
           >
             {allProjects.map((project, index) => (
-              <motion.div
+              <m.div
                 key={project.id}
                 id={project.slug}
                 variants={itemVariants}
                 style={{ scrollMarginTop: "6rem" }}
               >
                 <SketchCard project={project} index={index} />
-              </motion.div>
+              </m.div>
             ))}
-          </motion.div>
+          </m.div>
 
           {/* ─── Torn paper edge after grid ─── */}
           <div
@@ -344,21 +311,21 @@ export default function ProjectsPage() {
           />
 
           {/* ─── "More coming soon" — Notebook-style note ─── */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.3, ease: "easeOut" }}
+            transition={{ ...settle, delay: 0.3 }}
             className="mt-16 flex justify-center"
           >
-            <motion.div
+            <m.div
               className="relative max-w-md w-full"
               whileHover={{
                 rotate: 0,
                 boxShadow: "6px 6px 0px #1a1a1a",
                 y: -3,
               }}
-              transition={{ duration: 0.2 }}
+              transition={settle}
               style={{
                 backgroundColor: "white",
                 border: "2.5px solid #1a1a1a",
@@ -429,7 +396,7 @@ export default function ProjectsPage() {
                 >
                   I&apos;m always scribbling something new. Check back later or{" "}
                   <Link
-                    href="/#contact"
+                    href="/#collab"
                     className="relative inline-block"
                     style={{
                       color: "#e57373",
@@ -465,60 +432,25 @@ export default function ProjectsPage() {
                   borderLeft: "1px solid #ccc",
                 }}
               />
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
 
           {/* ─── Back Home Button at Bottom ─── */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.4 }}
+            transition={{ ...settle, delay: 0.4 }}
             className="mt-12 text-center"
           >
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 px-6 py-3 cursor-pointer select-none no-underline"
-              style={{
-                fontFamily: '"Patrick Hand", cursive',
-                fontSize: "1.15rem",
-                backgroundColor: "#fdfcf8",
-                color: "#1a1a1a",
-                border: "2.5px solid #1a1a1a",
-                borderRadius: "6px",
-                boxShadow: "3px 3px 0px #1a1a1a",
-                transition: "all 0.15s ease",
-              }}
-              onMouseEnter={(e) => {
-                const el = e.currentTarget;
-                el.style.boxShadow = "5px 5px 0px #1a1a1a";
-                el.style.transform = "translateY(-2px) rotate(0.5deg)";
-                el.style.backgroundColor = "#fff9c4";
-              }}
-              onMouseLeave={(e) => {
-                const el = e.currentTarget;
-                el.style.boxShadow = "3px 3px 0px #1a1a1a";
-                el.style.transform = "translateY(0) rotate(0)";
-                el.style.backgroundColor = "#fdfcf8";
-              }}
-              onMouseDown={(e) => {
-                const el = e.currentTarget;
-                el.style.boxShadow = "1px 1px 0px #1a1a1a";
-                el.style.transform = "translate(1px, 1px)";
-              }}
-              onMouseUp={(e) => {
-                const el = e.currentTarget;
-                el.style.boxShadow = "5px 5px 0px #1a1a1a";
-                el.style.transform = "translateY(-2px) rotate(0.5deg)";
-                el.style.backgroundColor = "#fff9c4";
-              }}
-            >
+            <SketchButton href="/" tilt={0.5}>
               <svg
                 width="18"
                 height="12"
                 viewBox="0 0 28 12"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
               >
                 <path
                   d="M27 6 C23 7, 18 5, 12 6 C10 6.5, 8 6, 6 6"
@@ -535,10 +467,10 @@ export default function ProjectsPage() {
                 />
               </svg>
               Flip back to page one
-            </Link>
+            </SketchButton>
 
             {/* Fun handwritten note */}
-            <motion.p
+            <m.p
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
@@ -551,8 +483,8 @@ export default function ProjectsPage() {
               }}
             >
               ← the adventure continues
-            </motion.p>
-          </motion.div>
+            </m.p>
+          </m.div>
         </div>
       </main>
 

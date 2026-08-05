@@ -49,16 +49,39 @@ const config: Config = {
         body: ["var(--font-patrick-hand)", "Patrick Hand", "cursive"],
         mono: ["var(--font-jetbrains-mono)", "JetBrains Mono", "monospace"],
       },
+      // Size, leading and tracking travel together as one set. Tracking is not a
+      // single value applied to the whole scale: small text needs a little extra
+      // room to stay legible, and large handwriting reads too loose unless it is
+      // pulled back in. Leading moves the opposite way — tight up top, roomy in
+      // body copy.
       fontSize: {
-        "sketch-xs": ["0.85rem", { lineHeight: "1.4" }],
-        "sketch-sm": ["1rem", { lineHeight: "1.5" }],
-        "sketch-base": ["1.15rem", { lineHeight: "1.6" }],
-        "sketch-lg": ["1.35rem", { lineHeight: "1.5" }],
-        "sketch-xl": ["1.65rem", { lineHeight: "1.3" }],
-        "sketch-2xl": ["2.1rem", { lineHeight: "1.2" }],
-        "sketch-3xl": ["2.8rem", { lineHeight: "1.15" }],
-        "sketch-4xl": ["3.5rem", { lineHeight: "1.1" }],
-        "sketch-5xl": ["4.5rem", { lineHeight: "1.05" }],
+        "sketch-xs": [
+          "0.85rem",
+          { lineHeight: "1.4", letterSpacing: "0.015em" },
+        ],
+        "sketch-sm": ["1rem", { lineHeight: "1.5", letterSpacing: "0.01em" }],
+        "sketch-base": ["1.15rem", { lineHeight: "1.6", letterSpacing: "0" }],
+        "sketch-lg": ["1.35rem", { lineHeight: "1.5", letterSpacing: "0" }],
+        "sketch-xl": [
+          "1.65rem",
+          { lineHeight: "1.3", letterSpacing: "-0.008em" },
+        ],
+        "sketch-2xl": [
+          "2.1rem",
+          { lineHeight: "1.2", letterSpacing: "-0.012em" },
+        ],
+        "sketch-3xl": [
+          "2.8rem",
+          { lineHeight: "1.15", letterSpacing: "-0.016em" },
+        ],
+        "sketch-4xl": [
+          "3.5rem",
+          { lineHeight: "1.1", letterSpacing: "-0.02em" },
+        ],
+        "sketch-5xl": [
+          "4.5rem",
+          { lineHeight: "1.05", letterSpacing: "-0.024em" },
+        ],
       },
       borderWidth: {
         sketch: "2.5px",
@@ -80,6 +103,12 @@ const config: Config = {
         sticky: "3px 3px 8px rgba(0, 0, 0, 0.12)",
         "sticky-hover": "5px 5px 12px rgba(0, 0, 0, 0.18)",
         tape: "0 1px 3px rgba(0, 0, 0, 0.06)",
+      },
+      // A mirrored pair: anything that can be reversed leaves on the inverse of
+      // the curve it arrived on, so the return path matches the outbound one.
+      transitionTimingFunction: {
+        "sketch-out": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "sketch-in": "cubic-bezier(0.64, 0, 0.78, 0)",
       },
       animation: {
         wobble: "wobble 3s ease-in-out infinite",

@@ -2,6 +2,7 @@
 
 import { m } from "framer-motion";
 import { ReactNode } from "react";
+import { press, settle } from "@/lib/motion";
 import { DoodleStar, DoodleSparkle } from "./Doodles";
 
 interface NotebookCardProps {
@@ -48,13 +49,13 @@ export default function NotebookCard({
           y: -5,
           rotate: 0,
           boxShadow: "7px 7px 0px #1a1a1a",
-          transition: { duration: 0.2, ease: "easeOut" },
+          transition: settle,
         }}
         whileTap={{
           y: 2,
           x: 2,
           boxShadow: "1px 1px 0px #1a1a1a",
-          transition: { duration: 0.1 },
+          transition: press,
         }}
         className={`relative p-6 md:p-8 ${className}`}
         style={{

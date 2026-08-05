@@ -1,6 +1,7 @@
 "use client";
 
 import { m } from "framer-motion";
+import { settle } from "@/lib/motion";
 import { achievements } from "@/lib/achievements";
 import AchievementBadge from "./AchievementBadge";
 import { DoodleStar, DoodleSparkle, DoodleSquiggle } from "./Doodles";
@@ -55,7 +56,7 @@ export default function Achievements() {
           <m.div
             className="inline-block mb-5"
             whileHover={{ rotate: 0, y: -2 }}
-            transition={{ duration: 0.2 }}
+            transition={settle}
           >
             <div
               className="relative px-4 py-2"
@@ -258,7 +259,7 @@ export default function Achievements() {
                 y: -3,
                 boxShadow: "5px 5px 10px rgba(0,0,0,0.14)",
               }}
-              transition={{ duration: 0.2 }}
+              transition={settle}
             >
               <div
                 className="relative px-8 py-5 text-center"

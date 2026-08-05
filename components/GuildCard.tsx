@@ -2,6 +2,7 @@
 
 import { GuildActivity } from "@/types";
 import { m } from "framer-motion";
+import { press, settle } from "@/lib/motion";
 import { DoodleStar, DoodleSparkle } from "./Doodles";
 
 interface GuildCardProps {
@@ -28,13 +29,13 @@ export default function GuildCard({ activity, index = 0 }: GuildCardProps) {
           y: -5,
           rotate: 0,
           boxShadow: "7px 7px 0px #1a1a1a",
-          transition: { duration: 0.2, ease: "easeOut" },
+          transition: settle,
         }}
         whileTap={{
           y: 2,
           x: 2,
           boxShadow: "1px 1px 0px #1a1a1a",
-          transition: { duration: 0.1 },
+          transition: press,
         }}
         className="relative bg-white p-6 md:p-7 h-full"
         style={{
@@ -100,12 +101,11 @@ export default function GuildCard({ activity, index = 0 }: GuildCardProps) {
 
           {/* Role */}
           <h4
-            className="text-ink leading-tight mb-1"
+            className="text-ink mb-1"
             style={{
               fontFamily: '"Caveat", cursive',
               fontWeight: 700,
               fontSize: "1.45rem",
-              letterSpacing: "-0.01em",
             }}
           >
             {activity.role}

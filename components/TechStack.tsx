@@ -1,6 +1,7 @@
 "use client";
 
 import { m } from "framer-motion";
+import { settle, snap } from "@/lib/motion";
 import { DoodleStar, DoodleSparkle, DoodleSquiggle } from "./Doodles";
 
 const skills = [
@@ -48,7 +49,7 @@ export default function TechStack() {
           <m.div
             className="inline-block mb-5"
             whileHover={{ rotate: 0, y: -2 }}
-            transition={{ duration: 0.2 }}
+            transition={settle}
           >
             <div
               className="relative px-4 py-2"
@@ -138,7 +139,7 @@ export default function TechStack() {
               y: -3,
               boxShadow: "7px 7px 0px #1a1a1a",
               rotate: 0,
-              transition: { duration: 0.2 },
+              transition: settle,
             }}
           >
             {/* Tape strips */}
@@ -207,6 +208,7 @@ export default function TechStack() {
                       scale: 1.08,
                       y: -3,
                       boxShadow: "4px 4px 0px #1a1a1a",
+                      transition: snap,
                     }}
                     className="relative inline-flex items-center gap-2 px-5 py-2.5 cursor-default select-none"
                     style={{
@@ -219,7 +221,6 @@ export default function TechStack() {
                       backgroundColor: skill.color,
                       boxShadow: "3px 3px 0px #1a1a1a",
                       transform: `rotate(${tiltValues[i]}deg)`,
-                      transition: "background-color 0.2s ease",
                     }}
                   >
                     <span className="text-base select-none">{skill.emoji}</span>

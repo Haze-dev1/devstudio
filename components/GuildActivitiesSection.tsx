@@ -1,6 +1,7 @@
 "use client";
 
 import { m } from "framer-motion";
+import { settle } from "@/lib/motion";
 import { guildActivities } from "@/lib/experience";
 import GuildCard from "./GuildCard";
 import { DoodleStar, DoodleSparkle, DoodleSquiggle } from "./Doodles";
@@ -41,7 +42,7 @@ export default function GuildActivitiesSection() {
           <m.div
             className="inline-block mb-5"
             whileHover={{ rotate: 0, y: -2 }}
-            transition={{ duration: 0.2 }}
+            transition={settle}
           >
             <div
               className="relative px-4 py-2"

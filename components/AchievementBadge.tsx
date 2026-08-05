@@ -2,6 +2,7 @@
 
 import { Achievement } from "@/types";
 import { m } from "framer-motion";
+import { press, settle } from "@/lib/motion";
 
 interface AchievementBadgeProps {
   achievement: Achievement;
@@ -32,13 +33,13 @@ export default function AchievementBadge({
           rotate: 0,
           scale: 1.03,
           boxShadow: "5px 5px 12px rgba(0, 0, 0, 0.18)",
-          transition: { duration: 0.2, ease: "easeOut" },
+          transition: settle,
         }}
         whileTap={{
           y: 1,
           scale: 0.98,
           boxShadow: "2px 2px 6px rgba(0, 0, 0, 0.1)",
-          transition: { duration: 0.1 },
+          transition: press,
         }}
         className="relative p-5 md:p-6 cursor-default select-none"
         style={{
@@ -89,12 +90,11 @@ export default function AchievementBadge({
           <div className="flex-1 min-w-0">
             {/* ─── Title ─── */}
             <h4
-              className="text-ink leading-tight mb-0.5"
+              className="text-ink mb-0.5"
               style={{
                 fontFamily: '"Caveat", cursive',
                 fontWeight: 700,
                 fontSize: "1.35rem",
-                letterSpacing: "-0.01em",
               }}
             >
               {achievement.title}

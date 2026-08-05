@@ -2,6 +2,7 @@
 
 import { MainQuestExperience } from "@/types";
 import { m } from "framer-motion";
+import { press, settle, snap } from "@/lib/motion";
 import { DoodleStar, DoodleSparkle } from "./Doodles";
 
 interface MainQuestCardProps {
@@ -19,13 +20,13 @@ export default function MainQuestCard({ experience }: MainQuestCardProps) {
           y: -6,
           rotate: 0,
           boxShadow: "8px 8px 0px #1a1a1a",
-          transition: { duration: 0.2, ease: "easeOut" },
+          transition: settle,
         }}
         whileTap={{
           y: 2,
           x: 2,
           boxShadow: "2px 2px 0px #1a1a1a",
-          transition: { duration: 0.1 },
+          transition: press,
         }}
         className="relative bg-white p-7 md:p-10"
         style={{
@@ -122,12 +123,11 @@ export default function MainQuestCard({ experience }: MainQuestCardProps) {
 
           {/* Role — strong title */}
           <h3
-            className="text-ink leading-tight mb-1"
+            className="text-ink mb-1"
             style={{
               fontFamily: '"Caveat", cursive',
               fontWeight: 700,
               fontSize: "clamp(1.8rem, 4vw, 2.4rem)",
-              letterSpacing: "-0.01em",
             }}
           >
             {experience.role}
@@ -233,12 +233,14 @@ export default function MainQuestCard({ experience }: MainQuestCardProps) {
                   rotate: i % 2 === 0 ? -2 : 2,
                   scale: 1.06,
                   y: -1,
+                  transition: snap,
                 }}
                 className="inline-block px-3 py-0.5 cursor-default select-none"
                 style={{
                   fontFamily: '"Caveat", cursive',
                   fontSize: "1rem",
                   fontWeight: 500,
+                  letterSpacing: "0.01em",
                   border: "1.5px dashed #4a4a4a",
                   borderRadius: "4px",
                   color: "#4a4a4a",
@@ -246,7 +248,6 @@ export default function MainQuestCard({ experience }: MainQuestCardProps) {
                     i % 2 === 0
                       ? `${experience.stickyColor}88`
                       : "transparent",
-                  transition: "all 0.2s ease",
                 }}
               >
                 {tech}
