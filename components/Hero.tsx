@@ -41,7 +41,7 @@ export default function Hero() {
       </div>
 
       {/* Main content */}
-      <div className="relative z-10 w-full max-w-5xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16 py-12">
+      <div className="relative z-10 w-full max-w-5xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16 py-8">
         {/* ─── Left: Text Content ─── */}
         <div className="flex-1 max-w-xl">
           <div className="space-y-6">
@@ -66,8 +66,8 @@ export default function Hero() {
                 <div
                   className="absolute -top-[10px] left-1/2 -translate-x-1/2 w-[60px] h-[22px] pointer-events-none z-10"
                   style={{
-                    background: "rgba(255, 255, 220, 0.65)",
-                    border: "1px solid rgba(200, 190, 150, 0.3)",
+                    background: "rgba(253, 246, 178, 0.85)",
+                    border: "1px solid rgba(198, 180, 110, 0.5)",
                     transform: "translateX(-50%) rotate(1deg)",
                     boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
                   }}
@@ -226,8 +226,8 @@ export default function Hero() {
               <div
                 className="absolute -top-[10px] left-[15%] w-[65px] h-[24px] z-20 pointer-events-none"
                 style={{
-                  background: "rgba(255, 255, 220, 0.65)",
-                  border: "1px solid rgba(200, 190, 150, 0.3)",
+                  background: "rgba(253, 246, 178, 0.85)",
+                  border: "1px solid rgba(198, 180, 110, 0.5)",
                   transform: "rotate(-12deg)",
                   boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
                 }}
@@ -235,8 +235,8 @@ export default function Hero() {
               <div
                 className="absolute -top-[8px] right-[12%] w-[65px] h-[24px] z-20 pointer-events-none"
                 style={{
-                  background: "rgba(255, 255, 220, 0.65)",
-                  border: "1px solid rgba(200, 190, 150, 0.3)",
+                  background: "rgba(253, 246, 178, 0.85)",
+                  border: "1px solid rgba(198, 180, 110, 0.5)",
                   transform: "rotate(8deg)",
                   boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
                 }}

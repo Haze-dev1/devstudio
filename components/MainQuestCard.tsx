@@ -7,13 +7,19 @@ import { DoodleStar, DoodleSparkle } from "./Doodles";
 
 interface MainQuestCardProps {
   experience: MainQuestExperience;
+  index: number;
 }
 
-export default function MainQuestCard({ experience }: MainQuestCardProps) {
+export default function MainQuestCard({
+  experience,
+  index,
+}: MainQuestCardProps) {
   return (
     <div
       className="relative max-w-3xl mx-auto"
-      style={{ transform: "rotate(-0.8deg)" }}
+      // Alternate the lean so a row reads as two cards set down by hand,
+      // not as a grid that drifted off-axis.
+      style={{ transform: `rotate(${index % 2 === 0 ? -0.8 : 0.8}deg)` }}
     >
       <m.div
         whileHover={{
@@ -39,8 +45,8 @@ export default function MainQuestCard({ experience }: MainQuestCardProps) {
         <div
           className="absolute -top-[12px] left-[10%] z-10 pointer-events-none"
           style={{
-            background: "rgba(255, 255, 220, 0.65)",
-            border: "1px solid rgba(200, 190, 150, 0.3)",
+            background: "rgba(253, 246, 178, 0.85)",
+            border: "1px solid rgba(198, 180, 110, 0.5)",
             boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
             width: "80px",
             height: "28px",
@@ -50,8 +56,8 @@ export default function MainQuestCard({ experience }: MainQuestCardProps) {
         <div
           className="absolute -top-[10px] right-[10%] z-10 pointer-events-none"
           style={{
-            background: "rgba(255, 255, 220, 0.65)",
-            border: "1px solid rgba(200, 190, 150, 0.3)",
+            background: "rgba(253, 246, 178, 0.85)",
+            border: "1px solid rgba(198, 180, 110, 0.5)",
             boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
             width: "80px",
             height: "28px",

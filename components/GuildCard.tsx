@@ -48,8 +48,8 @@ export default function GuildCard({ activity, index = 0 }: GuildCardProps) {
         <div
           className="absolute -top-[10px] left-1/2 -translate-x-1/2 z-10 pointer-events-none"
           style={{
-            background: "rgba(255, 255, 220, 0.65)",
-            border: "1px solid rgba(200, 190, 150, 0.3)",
+            background: "rgba(253, 246, 178, 0.85)",
+            border: "1px solid rgba(198, 180, 110, 0.5)",
             boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
             width: "65px",
             height: "24px",

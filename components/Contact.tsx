@@ -270,8 +270,8 @@ export default function Contact() {
             <div
               className="absolute -top-[10px] left-[20%] w-[70px] h-[24px] pointer-events-none z-10"
               style={{
-                background: "rgba(255, 255, 220, 0.65)",
-                border: "1px solid rgba(200, 190, 150, 0.3)",
+                background: "rgba(253, 246, 178, 0.85)",
+                border: "1px solid rgba(198, 180, 110, 0.5)",
                 transform: "rotate(-5deg)",
                 boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
               }}

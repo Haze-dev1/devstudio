@@ -47,8 +47,8 @@ export default function SketchCard({
         <div
           className="absolute -top-[10px] left-[12%] w-[70px] h-[26px] z-10 pointer-events-none"
           style={{
-            background: "rgba(255, 255, 220, 0.65)",
-            border: "1px solid rgba(200, 190, 150, 0.3)",
+            background: "rgba(253, 246, 178, 0.85)",
+            border: "1px solid rgba(198, 180, 110, 0.5)",
             transform: "rotate(-8deg)",
             boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
           }}
@@ -56,8 +56,8 @@ export default function SketchCard({
         <div
           className="absolute -top-[8px] right-[12%] w-[70px] h-[26px] z-10 pointer-events-none"
           style={{
-            background: "rgba(255, 255, 220, 0.65)",
-            border: "1px solid rgba(200, 190, 150, 0.3)",
+            background: "rgba(253, 246, 178, 0.85)",
+            border: "1px solid rgba(198, 180, 110, 0.5)",
             transform: "rotate(10deg)",
             boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
           }}
