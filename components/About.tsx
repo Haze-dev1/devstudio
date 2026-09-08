@@ -196,10 +196,23 @@ export default function About() {
                 >
                   blockchain program
                 </span>
-                , or a web app that just feels nice to use. I like understanding
-                what&apos;s happening under the hood, not just using the surface
-                layer. That curiosity is probably why I keep ending up in
-                slightly ambitious projects.
+                , a web app that just feels nice to use, or{" "}
+                <span
+                  className="inline-block px-2 py-0.5"
+                  style={{
+                    backgroundColor: "#e8f5e9",
+                    border: "1.5px dashed #81c784",
+                    borderRadius: "3px",
+                    fontWeight: 600,
+                    color: "#1a1a1a",
+                  }}
+                >
+                  quant research infra
+                </span>{" "}
+                that has to hold up against real market data. I like
+                understanding what&apos;s happening under the hood, not just
+                using the surface layer. That curiosity is probably why I keep
+                ending up in slightly ambitious projects.
               </p>
 
               <p
@@ -214,8 +227,9 @@ export default function About() {
                   &quot;what if?&quot;
                 </span>{" "}
                 and spiral from there. Sometimes they turn into something solid.
-                Sometimes they turn into experiments. Either way, I learn by
-                building.
+                Sometimes they turn into experiments. Lately, more of them
+                have turned into systems people actually depend on. Either way,
+                I learn by building.
               </p>
 
               <p

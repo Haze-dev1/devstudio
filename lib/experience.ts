@@ -3,20 +3,41 @@ import { MainQuestExperience, GuildActivity, DevSighting } from "@/types";
 // ─── Main Quest: Professional Work ───────────────────────────
 export const mainQuest: MainQuestExperience[] = [
   {
+    id: "eigi-ai",
+    role: "Forward Deployed Engineer Intern",
+    organization: "eigi.ai",
+    organizationUrl: "https://eigi.ai",
+    duration: "September 2026 — Present",
+    impactPoints: [
+      "Leading LRN, a live client project — a Duolingo-style practice platform that teaches investment banking through short, repeatable exercises.",
+      "Building phase one end-to-end: the full-stack application on Next.js and FastAPI, from data model and API surface through to the learner-facing UI.",
+      "Phase two layers AI into the loop — moving the platform from static exercises toward feedback that responds to how each learner actually answers.",
+    ],
+    techStack: [
+      "Next.js",
+      "FastAPI",
+      "TypeScript",
+      "Python",
+    ],
+    emoji: "🎓",
+    stickyColor: "#e8f5e9",
+  },
+  {
     id: "win-capital-funds",
     role: "NLP Pipeline Lead Intern",
     organization: "Win Capital Funds",
-    duration: "March 2026 — Present",
+    duration: "March 2026 — September 2026",
     impactPoints: [
-      "Built the core NLP pipeline that powers the Capital Operating Platform, converting plain-English trading ideas into validated, executable strategy code through a multi-stage architecture.",
-      "Designed code validation and sandboxing layers to ensure every auto-generated strategy is safe for execution before reaching the live trading engine.",
-      "Established the strategy registry and templating system, enabling the team to version, reuse, and iterate on generated strategies across the platform.",
+      "Built SSI (Stock Signal Intelligence) — a data ingestion pipeline with NLP sentiment analysis over financial news, turning headlines into tradeable signals.",
+      "Built the firm's research infrastructure around a backtesting engine, validating strategies against historical data before any capital backed them.",
+      "Engineered the data pipelines feeding it, covering both equities and crypto from one place.",
+      "Built an AI strategy reviewer and a strategy combiner that composes existing strategies into new ones.",
     ],
     techStack: [
       "Python",
       "NLP",
-      "Node.js",
-      "TypeScript",
+      "Backtesting",
+      "Data Pipelines",
     ],
     emoji: "📈",
     stickyColor: "#e3f2fd",
