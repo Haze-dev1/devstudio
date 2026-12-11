@@ -337,7 +337,7 @@ export const posts: Post[] = [
   { slug: "first-post", date: "[DD MMM]", title: "[First post title]", tag: "deep-dive", lesson: "[One sentence: what this post is about.]", beats: [] },
   {
     slug: "first-internship",
-    date: "[DD MMM]",
+    date: "14 Nov",
     title: "What my first internship taught me beyond code",
     tag: "story",
     from: "Win Capital Funds",
