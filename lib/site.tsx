@@ -18,8 +18,8 @@ export const site = {
 
 export const now = [
   {
-    title: "eigi Desktop",
-    text: "The agent harness inside eigi Desktop, now out for everyone.",
+    title: "Eigi Desktop",
+    text: "The agent harness inside Eigi Desktop, now out for everyone.",
     link: { label: "eigi.ai/download", href: "https://eigi.ai/download/" },
   },
   {
@@ -63,7 +63,7 @@ export const work = [
 
 export type Role = { role: string; org: string; when: string; impact: string; story?: string; from: string; to?: string };
 export const roles: Role[] = [
-  { role: "Forward Deployed Engineer Intern", org: "eigi.ai", when: "Sep 2026 to present", from: "2026-09-01", impact: "Building the agent harness in eigi Desktop. Leading LRN, a Duolingo-style app that teaches investment banking: built phase one end to end on Next.js and FastAPI. Also building an AI interviewer that runs consulting case practice inside Google Meet.", story: "building-for-a-real-client" },
+  { role: "Forward Deployed Engineer Intern", org: "eigi.ai", when: "Sep 2026 to present", from: "2026-09-01", impact: "Building the agent harness in Eigi Desktop. Leading LRN, a Duolingo-style app that teaches investment banking: built phase one end to end on Next.js and FastAPI. Also building an AI interviewer that runs consulting case practice inside Google Meet.", story: "building-for-a-real-client" },
   { role: "Co-founder", org: "Daemons Build", when: "Mar 2026 to present", from: "2026-03-01", impact: "An agency that builds MVPs for early-stage founders. I own architecture and delivery, from scoping to launch. [N] products shipped." },
   { role: "NLP Pipeline Lead Intern", org: "Win Capital Funds", when: "Mar to Sep 2026", from: "2026-03-01", to: "2026-09-01", impact: "Built SSI, which turns financial news into trading signals. Built the backtesting setup that tests every strategy before real money goes in, plus an AI strategy reviewer.", story: "trading-desk-trusting-data" },
   { role: "Founder", org: "Formos Studio", when: "2025 to present", from: "2025-01-01", impact: "My lab for privacy-first and crypto-native experiments. Zord started here." },
@@ -132,7 +132,7 @@ export const pages: Page[] = [
     lede: "One YAML file turns a Linux server you own into a connected set of AI agents and coding tools.",
     meta: [
       ["Role", <>Solo builder. <a href="https://github.com/Haze-dev1/Olympus">PRs welcome</a></>],
-      ["Timeline", "[Start month] to now"],
+      ["Timeline", "Nov 2026 to now"],
       ["Stack", "Go, Docker Compose, SSH, systemd"],
       ["Links", gh("https://github.com/Haze-dev1/Olympus")],
     ],
