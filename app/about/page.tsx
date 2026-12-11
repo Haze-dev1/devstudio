@@ -18,7 +18,7 @@ export default function About() {
       <Crumbs trail={[["about"]]} />
       <main style={{ paddingBottom: 80 }}>
         <header className="about-head">
-          <div>
+          <div className="about-text">
             <h1>About</h1>
             <p className="p" style={{ fontSize: 20 }}>I’m Devansh. I build backend, AI and on-chain systems.</p>
             {bio.map((t) => <p key={t} className="p">{t}</p>)}
