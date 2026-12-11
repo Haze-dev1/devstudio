@@ -11,7 +11,7 @@ export const site = {
   github: "https://github.com/Haze-dev1",
   linkedin: "https://www.linkedin.com/in/devansh-palsapure/",
   x: "https://x.com/Haze_devp",
-  role: "Forward Deployed Engineer Intern at eigi.ai, building AI infrastructure.",
+  role: "Forward Deployed Engineer at eigi.ai, building AI infrastructure.",
   sub: "Co-founder of Daemons Build.",
   nowMonth: "Dec 2026",
 };
