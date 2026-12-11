@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Crumbs from "@/components/Crumbs";
 import { awards, bio, community } from "@/lib/site";
 
@@ -23,8 +24,7 @@ export default function About() {
             <p className="p" style={{ fontSize: 20 }}>I’m Devansh. I build backend, AI and on-chain systems.</p>
             {bio.map((t) => <p key={t} className="p">{t}</p>)}
           </div>
-          {/* TODO: replace with a photo in /public */}
-          <div className="photo mono">Photo</div>
+          <Image className="photo" src="/devansh.jpg" alt="Devansh speaking about blockchain at a college event, holding a microphone" width={540} height={675} sizes="280px" priority />
         </header>
         <section className="sec">
           <h2>Awards</h2>
