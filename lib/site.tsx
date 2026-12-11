@@ -63,7 +63,7 @@ export const work = [
 
 export type Role = { role: string; org: string; when: string; impact: string; story?: string; from: string; to?: string };
 export const roles: Role[] = [
-  { role: "Forward Deployed Engineer Intern", org: "eigi.ai", when: "Sep 2026 to present", from: "2026-09-01", impact: "Building the agent harness in Eigi Desktop. Leading LRN, a Duolingo-style app that teaches investment banking: built phase one end to end on Next.js and FastAPI. Also building an AI interviewer that runs consulting case practice inside Google Meet.", story: "building-for-a-real-client" },
+  { role: "Forward Deployed Engineer Intern", org: "eigi.ai", when: "Sep 2026 to present", from: "2026-09-01", impact: "Building the agent harness in Eigi Desktop. Leading LRN, a Duolingo-style app that teaches investment banking: built phase one end to end on Next.js and FastAPI. Also building an AI interviewer that runs consulting case practice inside Google Meet.", story: "liking-ai-again" },
   { role: "Co-founder", org: "Daemons Build", when: "Mar 2026 to present", from: "2026-03-01", impact: "An agency that builds MVPs for early-stage founders. I own architecture and delivery, from scoping to launch. Our own product, QuantLabs, started at a hackathon and is now copyrighted." },
   { role: "NLP Pipeline Lead Intern", org: "Win Capital Funds", when: "Mar to Sep 2026", from: "2026-03-01", to: "2026-09-01", impact: "Built Signal Intelligence, which turns financial news into trading signals. Built the backtesting setup that tests every strategy before real money goes in, plus an AI strategy reviewer.", story: "first-internship" },
   { role: "Founder", org: "Formos Studio", when: "2025 to present", from: "2025-01-01", impact: "My lab for privacy-first and crypto-native experiments. Zord started here." },
@@ -326,13 +326,6 @@ export const pages: Page[] = [
 // A body block: a paragraph, a heading ({ h }) or a bullet list ({ list }).
 export type Block = string | { h: string } | { list: string[] };
 export type Post = { slug: string; date: string; title: string; tag: "build-log" | "deep-dive" | "story"; from?: string; lesson: string; beats: [string, string][]; body?: Block[] };
-const storyBeats: [string, string][] = [
-  ["Hook", "[Drop into one moment. A date, a screen, a number.]"],
-  ["Before", "[What you expected the job to be, and what you believed going in.]"],
-  ["The struggle", "[What you tried, what broke, and what it cost. Specific: which pipeline, which strategy, how long.]"],
-  ["The shift", "[The moment it clicked. What you did differently from then on.]"],
-  ["The lesson", "[One line someone else can use. Only one.]"],
-];
 export const posts: Post[] = [
   { slug: "first-post", date: "[DD MMM]", title: "[First post title]", tag: "deep-dive", lesson: "[One sentence: what this post is about.]", beats: [] },
   {
@@ -366,7 +359,35 @@ export const posts: Post[] = [
       "It was my first step into the industry, and I still build the way he showed me.",
     ],
   },
-  { slug: "building-for-a-real-client", date: "[DD MMM]", title: "Building for a real client [working title]", tag: "story", from: "eigi.ai", lesson: "[One sentence: the lesson, stated plainly.]", beats: storyBeats },
+  {
+    slug: "liking-ai-again",
+    date: "5 Dec",
+    title: "I used to hate AI. Then I joined eigi.ai.",
+    tag: "story",
+    from: "eigi.ai",
+    lesson: "I joined eigi.ai sceptical of AI. Leading a client project there, with the freedom to try anything, changed my mind.",
+    beats: [],
+    body: [
+      "I used to hate AI. People were racing to write code with it, and it looked like an easy way out.",
+      "My first internship didn’t use AI in our workflow, so I never had to make up my mind. I had Claude Code installed, but I didn’t really know how to use it. Meanwhile everyone online was showing off their AI setups, and I was curious what I was missing.",
+      "Then I joined eigi.ai as a Forward Deployed Engineer Intern. As soon as I joined, I was handed a new client project to lead.",
+      { h: "A slow start" },
+      "I had a senior working with me, but the project was mine. That surprised me. Interns here get real ownership from the start.",
+      "The first few weeks were rough. My last mentor had taught me a strict way to structure code and run a project, and I brought all of it with me. It suited older, legacy systems. The products being built today move faster and don’t follow it. Holding on to it slowed me down, until I watched how the team here builds and started working their way.",
+      { h: "Building LRN" },
+      "The project is LRN, a learning platform for people in banking and consulting in the US. It’s my first client project, and I lead it.",
+      "We shipped the first version, then the second. Since then we’ve aimed for a major version every two weeks, sometimes sooner.",
+      "Once the app was stable, we started adding AI features our competitors didn’t have. First mock interviews, then consulting case interviews with a whiteboard. That’s hard for a general AI agent like Claude or Codex to copy, and it’s what sets the product apart.",
+      "The client has been supportive from day one, and he loves the product. For my first client project, that meant a lot.",
+      { h: "Living on the bleeding edge" },
+      "Somewhere in all this, I fell back in love with AI.",
+      "At my last job I knew about a lot of tools but never got to use them. Here nobody locks you into a framework. The company wants its people to try new things, so I do.",
+      "Most of what I use now is in beta, and some of it is broken. That’s the cost of the bleeding edge: anything can break at any time, and sometimes you can’t even tell why.",
+      { h: "Where it’s going" },
+      "My work has grown past LRN. I now work on Eigi Desktop, the agent harness the company is building. I’ve watched it grow from its first versions and contributed to it, and it’s a great team to build with.",
+      "eigi.ai’s goal is to make people more inventive, and to be a gateway to the singularity for a lot of them. I believe it’ll get there in some form, and I’m glad to be part of it.",
+    ],
+  },
 ];
 
 export const bio = [
