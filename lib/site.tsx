@@ -346,7 +346,7 @@ export const posts: Post[] = [
     body: [
       "Win Capital Funds was my first job in the industry, and the first internship of my engineering degree. From March to September 2026 I was the NLP Pipeline Lead Intern. The NLP side of their trading signal product was mine: pulling in news and market data, and turning it into a read on the market’s mood that the signals could use.",
       "I went in blank. I didn’t know what an engineering team looked like day to day, what problems I’d run into, or what being a lead would mean for an intern. My plan was the one most freshers have: figure it out as we go.",
-      "Six months later I’d built the NLP side of a real product, and learned that writing the code is only part of the job. This post covers both: what I built, and the mentor who showed me the rest.",
+      "This post covers two things: what I built there, and the mentor who showed me what engineering looks like beyond writing code.",
       { h: "What I built" },
       "The main project was Signal Intelligence. It generates trading signals for US stocks on NYSE and Nasdaq from market sentiment and backtested data.",
       "NLP sat at the centre of it. I built the system that scores market sentiment and sets the rules the signals are built from. I also built many of the pipelines that fed it, pulling news and market data from more than five sources. A backtesting engine, built alongside, tested how the signals would have done. We took Signal Intelligence from planning all the way to finished.",
