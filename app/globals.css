@@ -114,7 +114,17 @@ img { max-width: 100%; height: auto; display: block; }
 .c-org { flex: 1 1 200px; font-size: 17px; }
 .c-story { flex: 0 0 110px; font-size: 12px; }
 .c-when { flex: 0 0 170px; font-size: 13px; color: var(--mu); text-align: right; }
-.impact { flex: 0 0 100%; margin: 0; font-size: 15px; line-height: 1.55; color: var(--mu); max-width: 760px; }
+.impact { margin: 0; font-size: 15px; line-height: 1.55; color: var(--mu); max-width: 760px; }
+/* Experience rows: fixed columns so role, org, story and dates line up; impact sits under role + org */
+.xrow { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 110px 170px; column-gap: 24px; row-gap: 8px; align-items: baseline; }
+.xrow .impact { grid-column: 1 / 3; }
+@media (max-width: 720px) {
+  .xrow { grid-template-columns: minmax(0, 1fr) auto; }
+  .xrow .c-org { grid-column: 1; grid-row: 2; }
+  .xrow .c-when { grid-column: 2; grid-row: 1; }
+  .xrow .c-story { grid-column: 2; grid-row: 2; text-align: right; }
+  .xrow .impact { grid-column: 1 / -1; }
+}
 
 .c-event { flex: 1 1 300px; font-size: 17px; font-weight: 600; }
 .c-proj { flex: 1 1 300px; font-size: 15px; color: var(--mu); }

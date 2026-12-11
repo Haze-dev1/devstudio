@@ -71,8 +71,8 @@ export const roles: Role[] = [
 
 export const awards: [string, string, string][] = [
   ["Blockchain Nexus, IIT Kanpur", "Healthcare records on a blockchain", "1st place"],
-  ["Raisoni Tech Hackathon", "[Project]", "1st place"],
-  ["Smart India Hackathon Expo", "[Project]", "3rd place"],
+  ["Raisoni Tech Hackathon", "Ideaspark", "1st place"],
+  ["Smart India Hackathon Expo", "NIRMAN", "3rd place"],
   ["ETHGlobal New Delhi", "Crocengine", "Participant"],
   ["Turbin3 Builder Program", "Zord", "Graduate"],
   ["School of Solana, Season 8", "Solblog", "Graduate"],

@@ -81,7 +81,7 @@ export default function Home() {
           <ContribGraph />
           <div>
             {roles.map((r) => (
-              <div key={r.org} className="row">
+              <div key={r.org} className="row xrow">
                 <span className="c-role">{r.role}</span>
                 <span className="c-org">{r.org}</span>
                 <span className="c-story mono">{r.story && <Link href={`/writing/${r.story}`}>the story →</Link>}</span>
