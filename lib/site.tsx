@@ -84,7 +84,6 @@ export const archive = [
   { name: "Zord", what: "Zero-knowledge KYC on Solana", stack: "Rust, Anchor, Arcium", ctx: "Turbin3, WIP", url: "/projects/zord" },
   { name: "Devfetch", what: "Lists the dev tools on your machine", stack: "Rust", ctx: "Side project", url: "https://devfetch-formos-studio.vercel.app/" },
   { name: "Anchor AMM", what: "Constant-product market maker", stack: "Anchor, Rust", ctx: "Turbin3", url: "https://github.com/Haze-dev1/Anchor_AMM" },
-  { name: "Solblog", what: "Blog with posts stored on Solana", stack: "Anchor, TypeScript", ctx: "Ackee", url: "https://solblog-haze.vercel.app/" },
   { name: "Command me", what: "Terminal-style portfolio in the browser", stack: "TypeScript", ctx: "Side project", url: "https://devansh-haze-portfolio.vercel.app/" },
 ];
 
