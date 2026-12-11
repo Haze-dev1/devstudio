@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Crumbs from "@/components/Crumbs";
-import Flow from "@/components/Flow";
 import { fmtDate, posts } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -37,7 +36,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
                 typeof b === "string" ? <p key={i} className="p">{b}</p>
                 : "h" in b ? <h2 key={i}>{b.h}</h2>
                 : "list" in b ? <ul key={i}>{b.list.map((li) => <li key={li}>{li}</li>)}</ul>
-                : <figure key={i} className="fig"><Flow lanes={b.flow} arrows={b.arrows} />{b.note && <figcaption className="mono mu">{b.note}</figcaption>}</figure>
+                : <figure key={i} className="fig">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={b.img} width={b.width} height={b.height} alt={b.alt} />{b.note && <figcaption className="mono mu">{b.note}</figcaption>}</figure>
               )}
             </div>
           )}
