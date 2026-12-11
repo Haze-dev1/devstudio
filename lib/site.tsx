@@ -65,7 +65,7 @@ export type Role = { role: string; org: string; when: string; impact: string; st
 export const roles: Role[] = [
   { role: "Forward Deployed Engineer Intern", org: "eigi.ai", when: "Sep 2026 to present", from: "2026-09-01", impact: "Building the agent harness in Eigi Desktop. Leading LRN, a Duolingo-style app that teaches investment banking: built phase one end to end on Next.js and FastAPI. Also building an AI interviewer that runs consulting case practice inside Google Meet.", story: "building-for-a-real-client" },
   { role: "Co-founder", org: "Daemons Build", when: "Mar 2026 to present", from: "2026-03-01", impact: "An agency that builds MVPs for early-stage founders. I own architecture and delivery, from scoping to launch. Our own product, QuantLabs, started at a hackathon and is now copyrighted." },
-  { role: "NLP Pipeline Lead Intern", org: "Win Capital Funds", when: "Mar to Sep 2026", from: "2026-03-01", to: "2026-09-01", impact: "Built SSI, which turns financial news into trading signals. Built the backtesting setup that tests every strategy before real money goes in, plus an AI strategy reviewer.", story: "first-internship" },
+  { role: "NLP Pipeline Lead Intern", org: "Win Capital Funds", when: "Mar to Sep 2026", from: "2026-03-01", to: "2026-09-01", impact: "Built Signal Intelligence, which turns financial news into trading signals. Built the backtesting setup that tests every strategy before real money goes in, plus an AI strategy reviewer.", story: "first-internship" },
   { role: "Founder", org: "Formos Studio", when: "2025 to present", from: "2025-01-01", impact: "My lab for privacy-first and crypto-native experiments. Zord started here." },
 ];
 
@@ -338,17 +338,18 @@ export const posts: Post[] = [
   {
     slug: "first-internship",
     date: "[DD MMM]",
-    title: "My first internship, and the mentor who showed me engineering beyond code",
+    title: "What my first internship taught me beyond code",
     tag: "story",
     from: "Win Capital Funds",
     lesson: "At Win Capital Funds I built the NLP behind a trading signal product, and learned that shipping it with a team is a skill of its own.",
     beats: [],
     body: [
-      "Win Capital Funds was my first job in the industry. From March to September 2026 I was the NLP Pipeline Lead Intern, building the part of a trading signal product that reads the market’s mood.",
-      "I went in blank. It was the first internship of my engineering degree, and my plan was the one most freshers have: figure it out as we go.",
+      "Win Capital Funds was my first job in the industry, and the first internship of my engineering degree. From March to September 2026 I was the NLP Pipeline Lead Intern. The NLP side of their trading signal product was mine: pulling in news and market data, and turning it into a read on the market’s mood that the signals could use.",
+      "I went in blank. I didn’t know what an engineering team looked like day to day, what problems I’d run into, or what being a lead would mean for an intern. My plan was the one most freshers have: figure it out as we go.",
+      "Six months later I’d built the NLP side of a real product, and learned that writing the code is only part of the job. This post covers both: what I built, and the mentor who showed me the rest.",
       { h: "What I built" },
-      "The main project was Stock Signal Intelligence, or SSI. It generates trading signals for US stocks on NYSE and Nasdaq from market sentiment and backtested data.",
-      "NLP sat at the centre of it. I built the system that scores market sentiment and sets the rules the signals are built from. I also built many of the data pipelines that fed it: market news for sentiment, and SEC filings from EDGAR. A backtesting engine, built alongside, tested how the signals would have done. We took SSI from planning all the way to finished.",
+      "The main project was Signal Intelligence. It generates trading signals for US stocks on NYSE and Nasdaq from market sentiment and backtested data.",
+      "NLP sat at the centre of it. I built the system that scores market sentiment and sets the rules the signals are built from. I also built many of the pipelines that fed it, pulling news and market data from more than five sources. A backtesting engine, built alongside, tested how the signals would have done. We took Signal Intelligence from planning all the way to finished.",
       "The second project was looser: a research space for the founder and the team to find out what AI could do in markets. We built a custom backtesting engine for it, then used AI to combine strategies and come up with new ones. We tested them across forex, metals, futures, options and crypto.",
       { h: "The mentor" },
       "The team was small. The founder worked closely with us engineers, and we had a tech lead with years in the industry. He shaped how I work more than anyone has.",
