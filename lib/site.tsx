@@ -63,7 +63,7 @@ export const work = [
 
 export type Role = { role: string; org: string; when: string; impact: string; story?: string; from: string; to?: string };
 export const roles: Role[] = [
-  { role: "Forward Deployed Engineer Intern", org: "eigi.ai", when: "Sep 2026 to present", from: "2026-09-01", impact: "Building the agent harness in Eigi Desktop. Leading LRN, a Duolingo-style app that teaches investment banking: built phase one end to end on Next.js and FastAPI. Also building an AI interviewer that runs consulting case practice inside Google Meet.", story: "liking-ai-again" },
+  { role: "Forward Deployed Engineer Intern", org: "eigi.ai", when: "Sep 2026 to present", from: "2026-09-01", impact: "Building the agent harness in Eigi Desktop. Leading LRN, voice mock interviews and practice for students recruiting into investment banking: built phase one end to end on Next.js and FastAPI. Also building an AI interviewer that runs consulting case practice inside Google Meet.", story: "liking-ai-again" },
   { role: "Co-founder", org: "Daemons Build", when: "Mar 2026 to present", from: "2026-03-01", impact: "An agency that builds MVPs for early-stage founders. I own architecture and delivery, from scoping to launch. Our own product, QuantLabs, started at a hackathon and is now copyrighted." },
   { role: "NLP Pipeline Lead Intern", org: "Win Capital Funds", when: "Mar to Sep 2026", from: "2026-03-01", to: "2026-09-01", impact: "Built Signal Intelligence, which turns financial news into trading signals. Built the backtesting setup that tests every strategy before real money goes in, plus an AI strategy reviewer.", story: "first-internship" },
   { role: "Founder", org: "Formos Studio", when: "2025 to present", from: "2025-01-01", impact: "My lab for privacy-first and crypto-native experiments. Zord started here." },
@@ -378,11 +378,11 @@ export const posts: Post[] = [
       { h: "What happened" },
       "First, I was slow. I’d brought a strict way of structuring code and running projects from my last internship. It was built for older systems, and the apps I was building now didn’t work that way. For the first few weeks I kept forcing it. Once I let it go and built the way the work needed, I picked up pace.",
       { h: "Shipping LRN" },
-      "The project became LRN, a Duolingo-style app that teaches investment banking and consulting to people in the US. I built phase one end to end, on Next.js and FastAPI.",
+      "The project became LRN, interview prep for students recruiting into investment banking. You answer real technical questions out loud, see what you covered and what you missed, and practise until you’re ready. Around that sit practice sets by topic, a readiness diagnostic and a day-by-day study plan. I built phase one end to end, on Next.js and FastAPI.",
       "We shipped the first version, then the second, and settled into a major version every two weeks, sometimes sooner.",
       "The client loved it. It was my first client project, and that meant a lot.",
       { h: "Building an AI interviewer" },
-      "Once LRN was stable, I got to build the AI parts. First mock interviews. Then something harder: a consulting case interview that runs inside Google Meet.",
+      "Once LRN was stable, we added voice mock interviews: an AI interviewer asks technical questions out loud, transcribes your answers and tells you what you covered and what you missed. Then I started on something harder: a consulting case interview that runs inside Google Meet.",
       "The candidate joins a call and finds Jordan, an AI interviewer, already waiting. Jordan runs a 15-minute market-sizing case from Kellogg: estimate how much people in Evanston, Illinois spend on men’s haircuts in a year. The candidate talks it through out loud, asks for data, and defends a final number.",
       "A second, silent bot shares a live whiteboard in the call, so the candidate’s working stays on screen. When the case ends, Jordan gives feedback: one strength, one missed opportunity and one drill to practise.",
       "I gave Jordan an illustrated avatar, not a real face, so nobody mistakes him for a person. And I wanted the whole thing to be something a general agent like Claude or Codex couldn’t easily copy.",
