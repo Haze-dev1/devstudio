@@ -349,7 +349,7 @@ export const posts: Post[] = [
         "Linux and AI boxes: where agents work on my personal projects and test what I build. The main one is a laptop running Omarchy.",
       ] },
       { h: "How it fits together" },
-      { img: "/writing/vault.svg", width: 780, height: 500, alt: "My Mac and my Linux and AI boxes keep one Obsidian vault in sync with Syncthing. Every agent session reads the Dashboard, then the project docs and the last 10 tracker lines, does the task, and writes back with /dump. One RULES.md in the vault, linked as CLAUDE.md, AGENTS.md and GEMINI.md, is what every agent follows.", note: "Drawn in Excalidraw." },
+      { img: "/writing/vault.svg", width: 780, height: 500, alt: "My Mac and my Linux and AI boxes keep one Obsidian vault in sync with Syncthing. Every agent session reads the Dashboard, then the project docs and the last 10 tracker lines, does the task, and writes back with /dump. One RULES.md in the vault, linked as CLAUDE.md, AGENTS.md and GEMINI.md, is what every agent follows." },
       { h: "Keeping it in sync" },
       "I use Syncthing. I first used it years ago to sync Obsidian notes between my phone and my laptop. It’s free, open source, and syncs straight between my machines, with no cloud in between.",
       "When an agent edits a note on one machine, the change reaches the others within a few seconds, and I carry on there. Syncthing watches the folder for changes, and rescans everything every six hours in case it missed one.",
