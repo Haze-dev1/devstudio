@@ -165,8 +165,8 @@ export const pages: Page[] = [
     outro: {
       title: "What I’d do differently",
       paras: [
-        "I built most of it with several coding agents working in parallel branches. They kept claiming the same design-record numbers and regenerating the same test fixtures, and untangling that cost days. Next time I’d merge in one fixed order from the start and give each agent its own part of the repo.",
-        "I’d also cut a first release sooner. 65 design records and 11 recipes before v0.1.0 is a lot to carry alone, and real users would have told me which half mattered.",
+        "I assumed every rendered config could be mounted read-only. Then Hermes, Codex and OpenCode all turned out to rewrite their own config while running, and either failed or quietly lost changes. The fix was a one-shot init step that hands each tool a writable copy. Next time I’d check how each tool treats its config before designing the file layout around it.",
+        "I’d put the CLI in front of someone else much earlier. The usability pass came right before the release, and it found commands quietly accepting flags they ignored and help that wouldn’t show without a stack file.",
       ],
     },
     prev: ["← All work", "/#work"],
