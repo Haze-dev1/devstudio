@@ -326,8 +326,54 @@ export const pages: Page[] = [
 // A body block: a paragraph, a heading ({ h }), a bullet list ({ list }) or an image ({ img }).
 export type Block = string | { h: string } | { list: string[] } | { img: string; width: number; height: number; alt: string; note?: string };
 // date is ISO (YYYY-MM-DD): posts sort by it, newest first.
-export type Post = { slug: string; date: string; title: string; tag: "deep-dive" | "story"; from?: string; lesson: string; beats: [string, string][]; body?: Block[] };
+export type Post = { slug: string; date: string; title: string; tag: "deep-dive" | "story" | "take"; from?: string; lesson: string; beats: [string, string][]; body?: Block[] };
 export const posts: Post[] = [
+  {
+    slug: "every-distro",
+    date: "2026-12-12",
+    title: "Every Linux distro is the same, and that’s fine",
+    tag: "take",
+    lesson: "I’ve hopped from Ubuntu to NixOS, Arch, Fedora and Omarchy. They all run the same kernel and do the same job. Pick one and start tinkering.",
+    beats: [],
+    body: [
+      "I’ve used all three big operating systems: Windows, macOS and Linux. On Linux alone, I’ve installed more distros than I can count on one hand. After more than three years of hopping, here’s my take: they’re mostly the same, and that’s fine.",
+      { h: "Where I started" },
+      "I grew up on Windows. My first computer ran Windows XP, and most of my nostalgic computer memories live there. Then came Vista, and then Windows 7, which I used for most of my childhood. It’s still my favourite Windows.",
+      "Two things stuck with me from those years: I loved experimenting, and I loved a clean-looking screen. Later I got a gaming laptop with Windows 10, then Windows 11.",
+      { h: "Ubuntu, and back again" },
+      "My second laptop, the one I still have, is a Lenovo IdeaPad with a Core Ultra 7 and 32 GB of RAM. It was the best machine I could get at that point, and it’s the one I experimented on.",
+      "The first Linux I installed was Ubuntu, dual-booted next to Windows 11. I knew almost nothing about how Linux worked. I used it for a few months, then wiped it and went back to Windows: some apps didn’t run, I couldn’t play my games, and dual booting kept breaking something or other.",
+      "I came back. Since then, every install has taken the whole disk. I haven’t dual-booted again.",
+      { h: "NixOS, Arch and a lot of desktops" },
+      "Next I tried NixOS. As a beginner it was hard. I wrote the config files and got a usable setup, but I didn’t even know what Hyprland was yet.",
+      "That’s when it clicked that there was much more out there than Windows, or than the desktop I was using. I went back to Ubuntu, the one I knew, and it stayed on my laptop for a long time. On that one install I tried GNOME, i3, XFCE and more.",
+      "I also tried Arch. Installing it was not pleasant: I’d never done it before, and the guides I found weren’t great. I got it working and kept it for a few days, but pacman and yay felt unfamiliar, so I moved on.",
+      { h: "Fedora: the happiest I’d been" },
+      "Fedora had a shine to it. It’s meant to be friendly to developers, and I hadn’t tried it yet. I started on GNOME, got tired of it, and moved to KDE. Then I kept going: Niri, Hyprland, XFCE, i3. At one point I had five or six desktops installed on one Fedora system.",
+      "That was the most fun I’d had on Linux. Tiling window managers were the big find. After a while I only worked in them, and I riced a lot of setups along the way. Even filling in a form on the Windows machine at home, I could feel how slow it was next to Hyprland.",
+      { h: "Omarchy" },
+      "Then Omarchy started going around the tech world. It’s DHH’s distro: built on Arch, opinionated, and already riced. I tried version 3.3 in a virtual machine and liked it. When I heard Omarchy Quattro was close, I installed it on my laptop as soon as it came out.",
+      "It was one of the best decisions I’ve made with a computer. It made me think about what a user needs, what I need, and what people actually want from a machine.",
+      "A lot of people call it bloated, and most people don’t need everything DHH needs. That’s the point of an opinionated distro: it’s his setup, and you change what you don’t want. I mostly agree with the choices he’s made. I still use Omarchy today.",
+      { h: "Why I’m on a Mac now" },
+      "The IdeaPad’s specs are great. The problem was the keyboard. A few number keys stopped working, and Hyprland is built around workspaces you switch with number keys. The battery went too. I kept using it like that for a long time, in and out of repair, before I bought a Mac.",
+      "The Mac is my main machine now. The IdeaPad still runs Omarchy.",
+      { h: "My take" },
+      "Linux is one of the best things to happen to computing. Linus Torvalds’ kernel runs a huge share of the devices in our lives. That’s not an opinion, just a fact.",
+      "It also gave a lot of people something to argue about. From the outside the open-source world looks ideal. From the inside, it’s the most toxic community I’ve seen, mostly because everyone has a different opinion. Look under the hood, though, and all of those opinions sit on one thing: the same kernel.",
+      "People built distros around their ideas, and users sorted themselves into them, picking whatever fit their workflow. The stereotypes write themselves:",
+      { list: [
+        "Ubuntu: you like to play it safe.",
+        "Fedora: you want to be cool.",
+        "Kali: you want to brag.",
+        "Arch or Omarchy: you want the bleeding edge and new things to try.",
+      ] },
+      "Once you actually use them, the labels fall away. The defaults differ, the default apps differ, and you install things a different way. The firewall setup differs too, and most people never touch it. But you can install whatever you want on any of them.",
+      { h: "What I took away" },
+      "A computer’s job is to do work for us and make life easier. Nearly every distro does that. A few seem built to make you suffer, but they’re the exception.",
+      "So the nerd in me will say it: go try Linux. Not for a particular distro, but for the tinkering. Breaking and fixing your own setup teaches you more than consuming another hour of content about it.",
+    ],
+  },
   {
     slug: "obsidian-vault",
     date: "2026-12-12",
