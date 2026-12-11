@@ -6,7 +6,7 @@ import type { Post } from "@/lib/site";
 
 const tags = ["all", "build-log", "deep-dive", "story"] as const;
 
-export default function PostList({ posts }: { posts: Omit<Post, "beats">[] }) {
+export default function PostList({ posts }: { posts: Omit<Post, "beats" | "body">[] }) {
   const [tag, setTag] = useState<string>("all");
   const shown = tag === "all" ? posts : posts.filter((p) => p.tag === tag);
   return (

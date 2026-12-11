@@ -65,7 +65,7 @@ export type Role = { role: string; org: string; when: string; impact: string; st
 export const roles: Role[] = [
   { role: "Forward Deployed Engineer Intern", org: "eigi.ai", when: "Sep 2026 to present", from: "2026-09-01", impact: "Building the agent harness in Eigi Desktop. Leading LRN, a Duolingo-style app that teaches investment banking: built phase one end to end on Next.js and FastAPI. Also building an AI interviewer that runs consulting case practice inside Google Meet.", story: "building-for-a-real-client" },
   { role: "Co-founder", org: "Daemons Build", when: "Mar 2026 to present", from: "2026-03-01", impact: "An agency that builds MVPs for early-stage founders. I own architecture and delivery, from scoping to launch. Our own product, QuantLabs, started at a hackathon and is now copyrighted." },
-  { role: "NLP Pipeline Lead Intern", org: "Win Capital Funds", when: "Mar to Sep 2026", from: "2026-03-01", to: "2026-09-01", impact: "Built SSI, which turns financial news into trading signals. Built the backtesting setup that tests every strategy before real money goes in, plus an AI strategy reviewer.", story: "trading-desk-trusting-data" },
+  { role: "NLP Pipeline Lead Intern", org: "Win Capital Funds", when: "Mar to Sep 2026", from: "2026-03-01", to: "2026-09-01", impact: "Built SSI, which turns financial news into trading signals. Built the backtesting setup that tests every strategy before real money goes in, plus an AI strategy reviewer.", story: "first-internship" },
   { role: "Founder", org: "Formos Studio", when: "2025 to present", from: "2025-01-01", impact: "My lab for privacy-first and crypto-native experiments. Zord started here." },
 ];
 
@@ -324,7 +324,9 @@ export const pages: Page[] = [
 
 // ---------- Writing
 
-export type Post = { slug: string; date: string; title: string; tag: "build-log" | "deep-dive" | "story"; from?: string; lesson: string; beats: [string, string][] };
+// A body block: a paragraph, a heading ({ h }) or a bullet list ({ list }).
+export type Block = string | { h: string } | { list: string[] };
+export type Post = { slug: string; date: string; title: string; tag: "build-log" | "deep-dive" | "story"; from?: string; lesson: string; beats: [string, string][]; body?: Block[] };
 const storyBeats: [string, string][] = [
   ["Hook", "[Drop into one moment. A date, a screen, a number.]"],
   ["Before", "[What you expected the job to be, and what you believed going in.]"],
@@ -334,7 +336,37 @@ const storyBeats: [string, string][] = [
 ];
 export const posts: Post[] = [
   { slug: "first-post", date: "[DD MMM]", title: "[First post title]", tag: "deep-dive", lesson: "[One sentence: what this post is about.]", beats: [] },
-  { slug: "trading-desk-trusting-data", date: "[DD MMM]", title: "What a trading desk taught me about trusting data", tag: "story", from: "Win Capital Funds", lesson: "[One sentence: the lesson, stated plainly.]", beats: storyBeats },
+  {
+    slug: "first-internship",
+    date: "[DD MMM]",
+    title: "My first internship, and the mentor who showed me engineering beyond code",
+    tag: "story",
+    from: "Win Capital Funds",
+    lesson: "At Win Capital Funds I built the NLP behind a trading signal product, and learned that shipping it with a team is a skill of its own.",
+    beats: [],
+    body: [
+      "Win Capital Funds was my first job in the industry. From March to September 2026 I was the NLP Pipeline Lead Intern, building the part of a trading signal product that reads the market’s mood.",
+      "I went in blank. It was the first internship of my engineering degree, and my plan was the one most freshers have: figure it out as we go.",
+      { h: "What I built" },
+      "The main project was Stock Signal Intelligence, or SSI. It generates trading signals for US stocks on NYSE and Nasdaq from market sentiment and backtested data.",
+      "NLP sat at the centre of it. I built the system that scores market sentiment and sets the rules the signals are built from. I also built many of the data pipelines that fed it: market news for sentiment, and SEC filings from EDGAR. A backtesting engine, built alongside, tested how the signals would have done. We took SSI from planning all the way to finished.",
+      "The second project was looser: a research space for the founder and the team to find out what AI could do in markets. We built a custom backtesting engine for it, then used AI to combine strategies and come up with new ones. We tested them across forex, metals, futures, options and crypto.",
+      { h: "The mentor" },
+      "The team was small. The founder worked closely with us engineers, and we had a tech lead with years in the industry. He shaped how I work more than anyone has.",
+      "I could already write code. What he showed me was everything professional engineering needs around it:",
+      { list: [
+        "Using Git the way a team does, including resolving merge conflicts by hand.",
+        "Fixing lint errors before code reaches review.",
+        "Letting CI/CD check every change before it ships.",
+        "Packaging services in Docker, so “works on my machine” stops being an excuse.",
+      ] },
+      "He also ran us on a real process. Every feature took the same path: plan it, write our own tickets, build it in phases, merge to develop, test in QA, then deploy.",
+      "None of this is hard. College just doesn’t teach it. You learn it by working next to someone who does it every day.",
+      { h: "What I took away" },
+      "I went in thinking engineering meant writing code. I came out knowing it also means everything around the code: branches, reviews, tickets, tests and deploys. That’s what makes code safe to ship with other people.",
+      "It was my first step into the industry, and I still build the way he showed me.",
+    ],
+  },
   { slug: "building-for-a-real-client", date: "[DD MMM]", title: "Building for a real client [working title]", tag: "story", from: "eigi.ai", lesson: "[One sentence: the lesson, stated plainly.]", beats: storyBeats },
 ];
 

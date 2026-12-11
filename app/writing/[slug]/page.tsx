@@ -30,6 +30,15 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
           </div>
           <h1>{p.title}</h1>
           <p className="p" style={{ fontSize: 20 }}>{p.lesson}</p>
+          {p.body && (
+            <div className="prose">
+              {p.body.map((b, i) =>
+                typeof b === "string" ? <p key={i} className="p">{b}</p>
+                : "h" in b ? <h2 key={i}>{b.h}</h2>
+                : <ul key={i}>{b.list.map((li) => <li key={li}>{li}</li>)}</ul>
+              )}
+            </div>
+          )}
           {p.beats.map(([label, text]) => (
             <div key={label} className="beat"><span className="k">{label}</span><p className="p mu">{text}</p></div>
           ))}

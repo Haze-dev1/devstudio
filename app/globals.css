@@ -185,6 +185,9 @@ img { max-width: 100%; height: auto; display: block; }
 .article { display: flex; flex-direction: column; gap: 28px; padding: 32px 0 80px; }
 .article h1 { margin: 0; font-size: clamp(36px, 6vw, 48px); letter-spacing: -.03em; line-height: 1.08; }
 .beat { display: flex; flex-direction: column; gap: 8px; }
+.prose { display: flex; flex-direction: column; gap: 20px; }
+.prose h2 { margin: 20px 0 0; font-size: 26px; letter-spacing: -.02em; line-height: 1.2; }
+.prose ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; line-height: 1.65; max-width: 700px; }
 
 .about-head { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; padding: 32px 0 40px; }
 .about-text { flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
