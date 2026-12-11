@@ -374,7 +374,7 @@ export const posts: Post[] = [
       "Meanwhile everyone online was showing off their AI setups. I couldn’t tell what was real and what was bragging.",
       { h: "What I was hoping for" },
       "When I joined eigi.ai as a Forward Deployed Engineer Intern, I wanted to find out for myself. Not from posts, but by using these tools on real work.",
-      "Real work came fast. Right after I joined, I was handed a new client project to lead, with a senior beside me.",
+      "Real work came fast. Right after I joined, I was handed a new client project to lead. I wasn’t doing it alone: a few teammates built other features, and a senior mentored all of us.",
       { h: "What happened" },
       "First, I was slow. I’d brought a strict way of structuring code and running projects from my last internship. It was built for older systems, and the apps I was building now didn’t work that way. For the first few weeks I kept forcing it. Once I let it go and built the way the work needed, I picked up pace.",
       "The project became LRN, interview prep for students recruiting into investment banking. I built phase one end to end, on Next.js and FastAPI. After the first version shipped, we aimed for a major version every two weeks, sometimes sooner.",
