@@ -368,7 +368,7 @@ export const posts: Post[] = [
         "Kali: you want to brag.",
         "Arch or Omarchy: you want the bleeding edge and new things to try.",
       ] },
-      "Once you actually use them, the labels fall away. The defaults differ, the default apps differ, and you install things a different way. The firewall setup differs too, and most people never touch it. But you can install whatever you want on any of them.",
+      "Once you actually use them, the labels fall away. What really differs is small: the defaults, the package manager you install things with, and the firewall, which most people never touch. None of it matters much. You can install whatever you want on any of them.",
       { h: "What I took away" },
       "A computer’s job is to do work for us and make life easier. Nearly every distro does that. A few seem built to make you suffer, but they’re the exception.",
       "So the nerd in me will say it: go try Linux. Not for a particular distro, but for the tinkering. Breaking and fixing your own setup teaches you more than consuming another hour of content about it.",
