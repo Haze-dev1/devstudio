@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import type { Post } from "@/lib/site";
+import { fmtDate, type Post } from "@/lib/site";
 
 const tags = ["all", "deep-dive", "story"] as const;
 
@@ -19,7 +19,7 @@ export default function PostList({ posts }: { posts: Omit<Post, "beats" | "body"
       <div>
         {shown.map((p) => (
           <Link key={p.slug} href={`/writing/${p.slug}`} className="row post">
-            <span className="date mono">{p.date}</span>
+            <span className="date mono">{fmtDate(p.date)}</span>
             <span className="title">{p.title}</span>
             <span className="tag mono">{p.tag}</span>
           </Link>

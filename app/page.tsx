@@ -3,7 +3,7 @@ import Controls from "@/components/Controls";
 import TerritoryMap from "@/components/TerritoryMap";
 import ContribGraph from "@/components/ContribGraph";
 import Contact from "@/components/Contact";
-import { archive, awards, community, handbook, now, posts, roles, site, work } from "@/lib/site";
+import { archive, awards, community, fmtDate, handbook, now, postsByDate, roles, site, work } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -110,9 +110,9 @@ export default function Home() {
         <section id="writing" className="sec">
           <div className="sec-head"><h2>Writing</h2><Link href="/writing" style={{ fontSize: 15 }}>All posts →</Link></div>
           <div>
-            {posts.map((p) => (
+            {postsByDate.slice(0, 5).map((p) => (
               <Link key={p.slug} href={`/writing/${p.slug}`} className="row post">
-                <span className="date mono">{p.date}</span>
+                <span className="date mono">{fmtDate(p.date)}</span>
                 <span className="title">{p.title}</span>
                 <span className="tag mono">{p.tag}</span>
               </Link>

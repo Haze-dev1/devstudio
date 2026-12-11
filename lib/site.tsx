@@ -323,13 +323,14 @@ export const pages: Page[] = [
 
 // ---------- Writing
 
-// A body block: a paragraph, a heading ({ h }) or a bullet list ({ list }).
-export type Block = string | { h: string } | { list: string[] };
+// A body block: a paragraph, a heading ({ h }), a bullet list ({ list }) or a box diagram ({ flow }).
+export type Block = string | { h: string } | { list: string[] } | { flow: Box[][]; arrows?: string[]; note?: string };
+// date is ISO (YYYY-MM-DD): posts sort by it, newest first.
 export type Post = { slug: string; date: string; title: string; tag: "deep-dive" | "story"; from?: string; lesson: string; beats: [string, string][]; body?: Block[] };
 export const posts: Post[] = [
   {
     slug: "obsidian-vault",
-    date: "12 Dec",
+    date: "2026-12-12",
     title: "My Obsidian vault is my agents’ memory",
     tag: "deep-dive",
     lesson: "Context is what makes an agent useful. I keep mine in one Obsidian vault that every agent on every machine reads, synced for free with Syncthing.",
@@ -347,19 +348,50 @@ export const posts: Post[] = [
         "Mac: my main machine. Most of my work happens here, including my internship.",
         "Linux and AI boxes: where agents work on my personal projects and test what I build. The main one is a laptop running Omarchy.",
       ] },
+      { h: "How it fits together" },
+      { flow: [
+        [["machine", "Mac"], ["vault", "~/vault, kept in sync by Syncthing", true], ["machine", "Linux and AI boxes"]],
+        [["start", "Read the Dashboard"], ["context", "Project docs and the last 10 tracker lines"], ["work", "The agent does the task"], ["write back", "/dump: session note and tracker line", true]],
+      ], arrows: ["⇄", "→"], note: "Top: one vault on every machine. Bottom: what every agent session does with it." },
       { h: "Keeping it in sync" },
       "I use Syncthing. I first used it years ago to sync Obsidian notes between my phone and my laptop. It’s free, open source, and syncs straight between my machines, with no cloud in between.",
-      "When an agent edits a note on one machine, the change reaches the others within a few seconds, and I carry on there. Syncthing also keeps 30 days of old versions, so a bad edit is never final. If two machines change the same file at once, it keeps both copies, and my agents merge them before writing anything new.",
-      { h: "How the vault is laid out" },
-      "Every agent, on every machine, follows one rules file:",
+      "When an agent edits a note on one machine, the change reaches the others within a few seconds, and I carry on there. Syncthing watches the folder for changes, and rescans everything every six hours in case it missed one.",
+      "It also keeps 30 days of old versions, so a bad edit is never final. If two machines change the same file at once, it keeps both copies instead of picking one.",
+      { h: "One rules file for every agent" },
+      "The rules live in one file in the vault, RULES.md. Every agent’s global instructions file is a link to it: CLAUDE.md for Claude Code, AGENTS.md for Codex, OpenCode and pi, and GEMINI.md for Gemini.",
+      "So I edit the rules once, on any machine. Syncthing carries the change, and every agent on every machine follows the new version from its next session. The rules say:",
       { list: [
         "Start at the Dashboard: one table of every project, with its status, stack and links.",
-        "Each project has a folder with what it is, its tech stack, its decisions and a tracker.",
-        "Before working, read the project’s docs and the last ten lines of its tracker.",
-        "Write only when I ask, with a /dump command: a session note, plus one new line in the tracker.",
+        "Read the project’s product doc, its tech stack and the last ten lines of its tracker. Open anything else only when it’s needed.",
+        "Write only when I ask, with /dump.",
+        "Never create a project folder. That’s what /new-project is for.",
         "Never rewrite old tracker lines. Only add new ones.",
         "Never put secrets in the vault.",
       ] },
+      "Reading only what the task needs is the point. Notion cost me tokens every time I saved context. Here an agent reads a few short files and gets to work.",
+      { h: "What’s in the vault" },
+      { list: [
+        "Projects: one folder per active project.",
+        "Proposed Projects: ideas I haven’t started yet, each with its own research and decisions.",
+        "Skills: my own agent skills. The ones every agent uses, like /dump and /new-project, sit next to the rules file.",
+        "GitHub Hygiene: my branch and commit conventions, which agents follow whenever they touch git.",
+        "Templates: one for every kind of file. Every new file starts from one.",
+        "Inbox: notes that don’t belong to a single project.",
+        "Resources: books and reference material. Agents only open it when I ask about a topic, and go through an index to find it.",
+        "Notes: my personal notes. Agents stay out unless I ask.",
+      ] },
+      { h: "Inside a project folder" },
+      { list: [
+        "product: what it is and who it’s for.",
+        "tech_stack: what it’s built with, and why.",
+        "userflow, customers and references.",
+        "adr: one numbered file per decision.",
+        "sessions: one note per working session, named by date, machine and topic.",
+        "tracker: one line per change, with the date, machine, agent, session and what changed.",
+      ] },
+      { h: "Writing back" },
+      "/dump is how a session ends. The agent writes a session note with what got done, what was decided and what’s next. It adds a line to the tracker and updates the project’s date on the Dashboard. If the product, the stack or a decision changed, it updates that doc too.",
+      "Before any of that, it looks for sync conflicts and merges them, so two machines never leave two versions of the truth.",
       { h: "What it looks like in practice" },
       "On one project, agents on my Linux laptop and Claude Code on my Mac worked on the same day. Each session left a line in the same tracker: the date, the machine, the agent and what changed. Whichever agent I opened next, on either machine, could see exactly where things stood.",
       "This website came out of it too. The dates and details in the Olympus case study came straight from the vault’s session notes.",
@@ -369,7 +401,7 @@ export const posts: Post[] = [
   },
   {
     slug: "first-internship",
-    date: "14 Nov",
+    date: "2026-11-14",
     title: "What my first internship taught me beyond code",
     tag: "story",
     from: "Win Capital Funds",
@@ -400,7 +432,7 @@ export const posts: Post[] = [
   },
   {
     slug: "liking-ai-again",
-    date: "5 Dec",
+    date: "2026-12-05",
     title: "I used to hate AI",
     tag: "story",
     from: "eigi.ai",
@@ -430,6 +462,11 @@ export const posts: Post[] = [
     ],
   },
 ];
+
+// Newest first. The home page shows the first five; /writing shows them all.
+export const postsByDate = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+export const fmtDate = (iso: string) =>
+  new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 export const bio = [
   "I’ve always taken things apart to see how they work. It started with hardware, then moved to software and late-night debugging. Now it’s systems people depend on: an agent harness at eigi.ai, a trading research stack at Win Capital Funds, and tools like Olympus that I build for myself first.",

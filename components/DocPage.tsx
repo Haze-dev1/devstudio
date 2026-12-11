@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment } from "react";
 import Crumbs from "@/components/Crumbs";
+import Flow from "@/components/Flow";
 import type { Page } from "@/lib/site";
 
 // Shared layout for case studies (/work) and technical write-ups (/projects).
@@ -39,20 +39,7 @@ export default function DocPage({ p }: { p: Page }) {
 
         <section className="sec">
           <h2>{p.flow.title}</h2>
-          <div className="scroll">
-            <div className="flow">
-              {p.flow.lanes.map((lane, i) => (
-                <div key={i} className="flow-row">
-                  {lane.map(([k, v, ink], j) => (
-                    <Fragment key={k + j}>
-                      {j > 0 && <span className="arr" aria-hidden="true">→</span>}
-                      <div className={ink ? "box ink" : "box"}><span className="k">{k}</span><b>{v}</b></div>
-                    </Fragment>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
+          <Flow lanes={p.flow.lanes} />
           {p.flow.note && <span className="mono mu" style={{ fontSize: 12 }}>{p.flow.note}</span>}
         </section>
 

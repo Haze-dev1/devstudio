@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Crumbs from "@/components/Crumbs";
-import { posts } from "@/lib/site";
+import Flow from "@/components/Flow";
+import { fmtDate, posts } from "@/lib/site";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -25,7 +26,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
       <main>
         <article className="article">
           <div className="mono mu" style={{ display: "flex", flexWrap: "wrap", gap: "8px 20px", fontSize: 13 }}>
-            <span>{p.date}</span>
+            <span>{fmtDate(p.date)}</span>
             {p.from ? <span>Story from {p.from}</span> : <span>{p.tag}</span>}
           </div>
           <h1>{p.title}</h1>
@@ -35,7 +36,8 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
               {p.body.map((b, i) =>
                 typeof b === "string" ? <p key={i} className="p">{b}</p>
                 : "h" in b ? <h2 key={i}>{b.h}</h2>
-                : <ul key={i}>{b.list.map((li) => <li key={li}>{li}</li>)}</ul>
+                : "list" in b ? <ul key={i}>{b.list.map((li) => <li key={li}>{li}</li>)}</ul>
+                : <figure key={i} className="fig"><Flow lanes={b.flow} arrows={b.arrows} />{b.note && <figcaption className="mono mu">{b.note}</figcaption>}</figure>
               )}
             </div>
           )}
