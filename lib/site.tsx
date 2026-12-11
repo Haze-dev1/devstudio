@@ -210,8 +210,8 @@ export const pages: Page[] = [
     outro: {
       title: "What I’d do differently",
       paras: [
-        "Run the generated code in a locked-down container with no network. The separate process stops crashes and runaway loops, but not a script that reaches out to the internet.",
-        "Cache the sentiment call. Every request fetches fresh news and asks Gemini again, which is slow and is the first thing to hit rate limits.",
+        "I expected a clear prompt to be enough. Tell Gemini to use modern pandas and it would, on one call, then write deprecated code on the next. I ended up adding a repair pass after generation. Next time I’d treat model output like user input from day one: check it and fix it, never assume.",
+        "I made Gemini the only way to get a sentiment reading. When it hit rate limits, the panel just said “unknown”. I’d keep a simple scorer that runs without the model, so the rebalancer always has something to act on.",
       ],
     },
     prev: ["← Olympus", "/work/olympus"],
