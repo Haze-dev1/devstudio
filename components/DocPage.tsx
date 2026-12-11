@@ -14,7 +14,7 @@ export default function DocPage({ p }: { p: Page }) {
           <span className="kicker">{p.kicker}</span>
           <h1>{p.title}</h1>
           <p className="lede">{p.lede}</p>
-          <div className="meta mono">
+          <div className="meta">
             {p.meta.map(([k, v]) => <div key={k}><span className="k">{k}</span><span>{v}</span></div>)}
           </div>
         </header>
