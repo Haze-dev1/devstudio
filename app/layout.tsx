@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   description: `${site.name}. ${site.role} ${site.sub}`,
   authors: [{ name: site.name, url: site.url }],
   openGraph: { title: site.name, description: site.role, type: "website", locale: "en_US", url: site.url },
-  icons: { icon: "/document.png" },
 };
 
 // Applies saved theme and reading depth before paint, so there is no flash.

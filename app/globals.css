@@ -115,16 +115,20 @@ img { max-width: 100%; height: auto; display: block; }
 .c-story { flex: 0 0 110px; font-size: 12px; }
 .c-when { flex: 0 0 170px; font-size: 13px; color: var(--mu); text-align: right; }
 .impact { margin: 0; font-size: 15px; line-height: 1.55; color: var(--mu); max-width: 760px; }
-/* Experience rows: fixed columns so role, org, story and dates line up; impact sits under role + org */
-.xrow { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 110px 170px; column-gap: 24px; row-gap: 8px; align-items: baseline; }
-.xrow .impact { grid-column: 1 / 3; }
+/* Experience rows, resume style: dates | role + org (impact underneath) | story link */
+.xrow { display: grid; grid-template-columns: 170px minmax(0, 1fr) 110px; column-gap: 24px; row-gap: 8px; align-items: baseline; }
+.xrow .c-when { text-align: left; }
+.x-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+.xrow .c-role, .xrow .c-org { flex: none; }
+.xrow .c-org { color: var(--mu); }
+.xrow .c-story { text-align: right; }
+.xrow .impact { grid-column: 2; }
 @media (max-width: 720px) {
   .xrow { grid-template-columns: minmax(0, 1fr) auto; }
-  .xrow .c-org { grid-column: 1; grid-row: 2; }
-  .xrow .c-when { grid-column: 2; grid-row: 1; }
-  .xrow .c-story { grid-column: 2; grid-row: 2; text-align: right; }
+  .xrow .c-when { grid-column: 1 / -1; }
   .xrow .impact { grid-column: 1 / -1; }
 }
+
 
 .c-event { flex: 1 1 300px; font-size: 17px; font-weight: 600; }
 .c-proj { flex: 1 1 300px; font-size: 15px; color: var(--mu); }

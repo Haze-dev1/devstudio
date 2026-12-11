@@ -82,10 +82,12 @@ export default function Home() {
           <div>
             {roles.map((r) => (
               <div key={r.org} className="row xrow">
-                <span className="c-role">{r.role}</span>
-                <span className="c-org">{r.org}</span>
-                <span className="c-story mono">{r.story && <Link href={`/writing/${r.story}`}>the story →</Link>}</span>
                 <span className="c-when mono">{r.when}</span>
+                <div className="x-main">
+                  <span className="c-role">{r.role}</span>
+                  <span className="c-org">{r.org}</span>
+                </div>
+                <span className="c-story mono">{r.story && <Link href={`/writing/${r.story}`}>the story →</Link>}</span>
                 <p className="impact deep">{r.impact}</p>
               </div>
             ))}

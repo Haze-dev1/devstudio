@@ -56,15 +56,15 @@ export const work = [
     ctx: "Live on Firefox Add-ons",
     title: "Quill AI",
     one: "A Firefox extension that fills repetitive forms with AI.",
-    deep: "Reads the form on the page, works out what each field asks for, and fills it in place from your saved profile.",
-    stack: "JavaScript, CSS, AI API",
+    deep: "Fills simple fields from a profile built from your resume, and has AI write the long answers like “Why do you want to join us?”",
+    stack: "JavaScript, OpenRouter, OCR.Space",
   },
 ];
 
 export type Role = { role: string; org: string; when: string; impact: string; story?: string; from: string; to?: string };
 export const roles: Role[] = [
   { role: "Forward Deployed Engineer Intern", org: "eigi.ai", when: "Sep 2026 to present", from: "2026-09-01", impact: "Building the agent harness in Eigi Desktop. Leading LRN, a Duolingo-style app that teaches investment banking: built phase one end to end on Next.js and FastAPI. Also building an AI interviewer that runs consulting case practice inside Google Meet.", story: "building-for-a-real-client" },
-  { role: "Co-founder", org: "Daemons Build", when: "Mar 2026 to present", from: "2026-03-01", impact: "An agency that builds MVPs for early-stage founders. I own architecture and delivery, from scoping to launch. [N] products shipped." },
+  { role: "Co-founder", org: "Daemons Build", when: "Mar 2026 to present", from: "2026-03-01", impact: "An agency that builds MVPs for early-stage founders. I own architecture and delivery, from scoping to launch. Our own product, QuantLabs, started at a hackathon and is now copyrighted." },
   { role: "NLP Pipeline Lead Intern", org: "Win Capital Funds", when: "Mar to Sep 2026", from: "2026-03-01", to: "2026-09-01", impact: "Built SSI, which turns financial news into trading signals. Built the backtesting setup that tests every strategy before real money goes in, plus an AI strategy reviewer.", story: "trading-desk-trusting-data" },
   { role: "Founder", org: "Formos Studio", when: "2025 to present", from: "2025-01-01", impact: "My lab for privacy-first and crypto-native experiments. Zord started here." },
 ];
@@ -162,7 +162,13 @@ export const pages: Page[] = [
       },
       { title: "Left out of v1 on purpose", items: [["Not doing", "Creating servers, multi-server stacks, orchestrating agents at runtime, or a web dashboard. Olympus sets things up, then gets out of the way."]] },
     ],
-    outro: { title: "What I’d do differently", paras: ["[Two or three honest lines]"] },
+    outro: {
+      title: "What I’d do differently",
+      paras: [
+        "I built most of it with several coding agents working in parallel branches. They kept claiming the same design-record numbers and regenerating the same test fixtures, and untangling that cost days. Next time I’d merge in one fixed order from the start and give each agent its own part of the repo.",
+        "I’d also cut a first release sooner. 65 design records and 11 recipes before v0.1.0 is a lot to carry alone, and real users would have told me which half mattered.",
+      ],
+    },
     prev: ["← All work", "/#work"],
     next: ["Next: QuantLabs →", "/work/quantlabs"],
   },
@@ -173,8 +179,8 @@ export const pages: Page[] = [
     title: "QuantLabs",
     lede: "Describe a trading strategy in plain English and get a backtest across 2,300+ NSE/BSE stocks.",
     meta: [
-      ["My part", "[What you built in the team]"],
-      ["Team", "[Team size]"],
+      ["My part", "Prompt-to-strategy pipeline and market sentiment"],
+      ["Team", "3 people"],
       ["Stack", "Python, FastAPI, React, pandas, TA-Lib, Gemini"],
       ["Links", <a href="https://quant-ecru-seven.vercel.app/">Live demo</a>],
     ],
@@ -182,7 +188,7 @@ export const pages: Page[] = [
     summary: [
       ["Problem", "Backtesting, sentiment analysis and portfolio rebalancing are institutional tools. Most retail traders in India don’t have them."],
       ["What we built", "A backtesting engine, a prompt-to-strategy pipeline, a news sentiment pipeline and a portfolio rebalancer, in one platform."],
-      ["Result", "[Placement at Raisoni Tech Hackathon 2026, or another number you can stand behind]"],
+      ["Result", "Started at Raisoni Tech Hackathon 2026. Now Daemons Build’s own product, and copyrighted."],
     ],
     flow: {
       title: "How it works",
@@ -192,8 +198,22 @@ export const pages: Page[] = [
       ],
       note: "Rebalancer signals include HHI concentration, correlation clustering, ATR trailing stops and Kelly sizing.",
     },
-    rows: [{ title: "Decisions", items: [["Event-driven, not vectorised", "[Why]"], ["Guarding the LLM step", "[How a prompt becomes a strategy you trust]"], ["2,300+ securities", "[Where the data comes from and how you cleaned it]"]] }],
-    outro: { title: "What I’d do differently", paras: ["[Two or three honest lines]"] },
+    rows: [{
+      title: "Decisions",
+      items: [
+        ["Two model calls, not one", "Gemini first turns the prompt into a fixed JSON spec: 16 indicators, four operators, entry and exit rules. Only then does a second call write the backtest code. A bad prompt fails at the spec, where it’s easy to show the user what was misunderstood."],
+        ["Never trust the generated code", "Regex passes fix the deprecated pandas calls the model still writes. The script runs in its own process with a 120-second timeout, so a crash or infinite loop can’t take the API down, and only its last line of output is read as the result. The metrics code is ours, appended after generation, so returns and drawdown are always computed the same way."],
+        ["Sentiment as a regime, not a score", "Headlines come from three NewsAPI feeds: global business, Indian business and a keyword search for Nifty, RBI, tariffs and war. Gemini sorts them into bullish, bearish, neutral or high volatility, with a risk score and a view per sector. The rebalancer acts on the regime. If Gemini is down, it reports “unknown” instead of failing the whole pipeline."],
+        ["Hybrid backtester", "Signals are computed for the whole series at once, which is fast. Trades are then simulated bar by bar, because position size depends on the capital left after the last trade."],
+      ],
+    }],
+    outro: {
+      title: "What I’d do differently",
+      paras: [
+        "Run the generated code in a locked-down container with no network. The separate process stops crashes and runaway loops, but not a script that reaches out to the internet.",
+        "Cache the sentiment call. Every request fetches fresh news and asks Gemini again, which is slow and is the first thing to hit rate limits.",
+      ],
+    },
     prev: ["← Olympus", "/work/olympus"],
     next: ["Next: Quill AI →", "/work/quill-ai"],
   },
@@ -206,17 +226,35 @@ export const pages: Page[] = [
     meta: [
       ["Built", "Feb 2026"],
       ["Context", "Minor project"],
-      ["Stack", "JavaScript, CSS, AI API"],
+      ["Stack", "JavaScript, OpenRouter, OCR.Space"],
       ["Links", <><a href="https://addons.mozilla.org/en-US/firefox/addon/quill-ai/">Firefox Add-ons</a>, {gh("https://github.com/Haze-dev1/Automated_autofill_Extension-Minor_project-")}</>],
     ],
     summary: [
-      ["Problem", "[Which forms, and who fills them again and again]"],
-      ["What I built", "An extension that reads the form on the page, works out what each field asks for, and fills it in place from your saved profile."],
-      ["Result", "[Users, rating or reviews from Firefox Add-ons]"],
+      ["Problem", "Job applications and sign-up forms ask for the same name, email, links and “why do you want to join us” on every site. I got tired of typing them."],
+      ["What I built", "A Firefox extension. Upload your resume once to build a profile; on any form, one click fills the simple fields from it and has AI write the long answers."],
+      ["Status", "Published on Firefox Add-ons. Copyright filing in progress."],
     ],
-    flow: { title: "How it works", lanes: [[["page", "Any web form"], ["parse", "Read fields and labels"], ["AI", "Match each field to your profile", true], ["fill", "Write values in place"]]] },
-    rows: [{ title: "Decisions", items: [["[Decision 1]", "[Why]"], ["[Decision 2]", "[Why]"]] }],
-    outro: { title: "What I’d do differently", paras: ["[Two or three honest lines]"] },
+    flow: {
+      title: "How it works",
+      lanes: [
+        [["once", "Upload resume PDF"], ["OCR", "OCR.Space extracts the text"], ["profile", "Saved in the browser", true]],
+        [["any form", "Read name, id, label, placeholder"], ["simple field", "Rules match it to the profile"], ["long answer", "AI writes it from the profile", true], ["fill", "Set value, fire input events"]],
+      ],
+    },
+    rows: [{
+      title: "Decisions",
+      items: [
+        ["AI only where it helps", "Name, email, phone, links and dates are matched with plain rules against each field’s name, id, label and placeholder. That’s instant, free and never wrong in a creative way. The model only writes long answers, like “Why do you want to join us?”, using your profile as context."],
+        ["Fill like a person would", "Setting a field’s value isn’t enough on React or Vue forms, so every fill fires input, change and blur events. Dropdowns match by value, then by visible text, with common variants like “M” for male. Password, file and hidden fields are never touched."],
+      ],
+    }],
+    outro: {
+      title: "What I’d do differently",
+      paras: [
+        "The AI and OCR keys ship inside the extension. I’d put the calls behind a small server, or let people bring their own key.",
+        "The rules miss fields with odd labels. I’d send the form’s structure to the model once and let it map every field, keeping the rules as a fast first pass.",
+      ],
+    },
     prev: ["← QuantLabs", "/work/quantlabs"],
     next: ["All work →", "/#work"],
   },
@@ -226,7 +264,7 @@ export const pages: Page[] = [
     kicker: "Technical write-up",
     title: "DevDB",
     lede: "A single-node, in-memory vector search engine in Rust, with its own HNSW index, metadata filtering and memory-mapped snapshots.",
-    meta: [["Stack", "Rust, ~2.1k lines"], ["Libraries", "No external ANN libraries"], ["Status", "In progress"], ["Repo", "[Link when public]"]],
+    meta: [["Stack", "Rust, ~2.1k lines"], ["Libraries", "No external ANN libraries"], ["Status", "In progress"]],
     intro: { title: "What it is", text: "RAG-style apps need fast nearest-neighbour search over embeddings, filtered by metadata, without running a distributed vector database. DevDB is an embeddable library for that, with an optional HTTP/JSON server so other languages can use it." },
     flow: {
       title: "How it works",
