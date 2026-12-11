@@ -377,7 +377,6 @@ export const posts: Post[] = [
       "Real work came fast. Right after I joined, I was handed a new client project to lead, with a senior beside me.",
       { h: "What happened" },
       "First, I was slow. I’d brought a strict way of structuring code and running projects from my last internship. It was built for older systems, and the apps I was building now didn’t work that way. For the first few weeks I kept forcing it. Once I let it go and built the way the work needed, I picked up pace.",
-      { h: "Building LRN" },
       "The project became LRN, interview prep for students recruiting into investment banking. I built phase one end to end, on Next.js and FastAPI. After the first version shipped, we aimed for a major version every two weeks, sometimes sooner.",
       "Once it was stable, I got to build the AI parts. First voice mock interviews, where an AI interviewer asks technical questions out loud and tells you what you covered and what you missed. Then a consulting case interview inside Google Meet: Jordan, an AI interviewer, runs a 15-minute market-sizing case while a second bot shares a live whiteboard in the call. I wanted something a general agent like Claude or Codex couldn’t easily copy.",
       "The client loved it. It was my first client project, and that meant a lot.",
