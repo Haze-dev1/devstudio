@@ -179,9 +179,9 @@ export const pages: Page[] = [
     title: "QuantLabs",
     lede: "Describe a trading strategy in plain English and get a backtest across 2,300+ NSE/BSE stocks.",
     meta: [
-      ["My part", "Prompt-to-strategy pipeline and market sentiment"],
+      ["My part", "NLP pipeline and market sentiment"],
       ["Team", "3 people"],
-      ["Stack", "Python, FastAPI, React, pandas, TA-Lib, Gemini"],
+      ["Stack", "Python, FastAPI, React, Gemini"],
       ["Links", <a href="https://quant-ecru-seven.vercel.app/">Live demo</a>],
     ],
     image: { src: "/work/quantlabs.png", alt: "QuantLabs strategy view: a candlestick chart of 20MICRONS with buy and sell signals, a signals table and a market sentiment panel with latest news", w: 2000, h: 1058 },

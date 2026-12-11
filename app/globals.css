@@ -156,9 +156,10 @@ img { max-width: 100%; height: auto; display: block; }
 .doc-head .kicker { font-size: 15px; color: var(--mu); }
 .doc-head h1 { margin: 0; font-size: clamp(40px, 7vw, 56px); letter-spacing: -.035em; line-height: 1; }
 .doc-head .lede { margin: 0; font-size: 21px; line-height: 1.45; max-width: 720px; }
-.meta { display: flex; flex-wrap: wrap; gap: 16px 56px; font-size: 15px; border-top: 1px solid var(--ln); padding-top: 16px; }
+/* One row of fields sized to their content; long values wrap inside their own column */
+.meta { display: grid; grid-auto-flow: column; grid-auto-columns: auto; justify-content: start; gap: 16px 48px; font-size: 15px; border-top: 1px solid var(--ln); padding-top: 16px; }
 .meta > div { display: flex; flex-direction: column; gap: 6px; }
-.meta > div > span:last-child { white-space: nowrap; }
+@media (max-width: 640px) { .meta { grid-auto-flow: row; grid-template-columns: 1fr 1fr; } }
 .k { font-family: var(--font-mono), monospace; font-size: 11px; color: var(--mu); }
 .shot { border: 1px solid var(--fg); }
 .p { margin: 0; font-size: 17px; line-height: 1.65; max-width: 700px; }
