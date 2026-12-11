@@ -327,7 +327,46 @@ export const pages: Page[] = [
 export type Block = string | { h: string } | { list: string[] };
 export type Post = { slug: string; date: string; title: string; tag: "deep-dive" | "story"; from?: string; lesson: string; beats: [string, string][]; body?: Block[] };
 export const posts: Post[] = [
-  { slug: "first-post", date: "[DD MMM]", title: "[First post title]", tag: "deep-dive", lesson: "[One sentence: what this post is about.]", beats: [] },
+  {
+    slug: "obsidian-vault",
+    date: "12 Dec",
+    title: "My Obsidian vault is my agents’ memory",
+    tag: "deep-dive",
+    lesson: "Context is what makes an agent useful. I keep mine in one Obsidian vault that every agent on every machine reads, synced for free with Syncthing.",
+    beats: [],
+    body: [
+      "Every new agent session starts from zero. Switch the model, the harness or the machine, and whatever the last agent knew is gone.",
+      "Since I started using AI seriously, I’ve worked across a lot of models, harnesses, interfaces and machines. Context is what ties them together. It connects what needs doing to what the agent knows, so it does the work properly. Lose it, and the agent guesses.",
+      { h: "What I tried" },
+      "First, a plain Markdown file. I put everything in it, shared it with whichever agent or machine I was on, and hoped it would pick up where the last one stopped. It was as basic as it sounds.",
+      "Then Notion. It’s a great tool, and its sync across devices is the best I’ve used. The problem was tokens. Reading and writing through the Notion MCP and plugins cost so many that saving context ate into the budget for the actual project.",
+      "What worked was Obsidian: a vault of plain Markdown files that my agents read and write. Andrej Karpathy helped make this idea popular, and it fits the way I work.",
+      { h: "My machines" },
+      "I don’t work on one computer, so the vault has to be everywhere I am:",
+      { list: [
+        "Mac: my main machine. Most of my work happens here, including my internship.",
+        "Linux and AI boxes: where agents work on my personal projects and test what I build. The main one is a laptop running Omarchy.",
+      ] },
+      { h: "Keeping it in sync" },
+      "I use Syncthing. I first used it years ago to sync Obsidian notes between my phone and my laptop. It’s free, open source, and syncs straight between my machines, with no cloud in between.",
+      "When an agent edits a note on one machine, the change reaches the others within a few seconds, and I carry on there. Syncthing also keeps 30 days of old versions, so a bad edit is never final. If two machines change the same file at once, it keeps both copies, and my agents merge them before writing anything new.",
+      { h: "How the vault is laid out" },
+      "Every agent, on every machine, follows one rules file:",
+      { list: [
+        "Start at the Dashboard: one table of every project, with its status, stack and links.",
+        "Each project has a folder with what it is, its tech stack, its decisions and a tracker.",
+        "Before working, read the project’s docs and the last ten lines of its tracker.",
+        "Write only when I ask, with a /dump command: a session note, plus one new line in the tracker.",
+        "Never rewrite old tracker lines. Only add new ones.",
+        "Never put secrets in the vault.",
+      ] },
+      { h: "What it looks like in practice" },
+      "On one project, agents on my Linux laptop and Claude Code on my Mac worked on the same day. Each session left a line in the same tracker: the date, the machine, the agent and what changed. Whichever agent I opened next, on either machine, could see exactly where things stood.",
+      "This website came out of it too. The dates and details in the Olympus case study came straight from the vault’s session notes.",
+      { h: "What I took away" },
+      "The tool matters less than where the context lives. Keep it in plain files you own, on every machine you use, and any agent can pick up where the last one stopped. Mine costs nothing: Obsidian, Markdown and Syncthing.",
+    ],
+  },
   {
     slug: "first-internship",
     date: "14 Nov",
