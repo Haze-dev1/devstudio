@@ -1,0 +1,43 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import Crumbs from "@/components/Crumbs";
+import { posts } from "@/lib/site";
+
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return posts.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const p = posts.find((x) => x.slug === slug);
+  return p ? { title: p.title, description: p.lesson } : {};
+}
+
+export default async function Post({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const p = posts.find((x) => x.slug === slug);
+  if (!p) notFound();
+  return (
+    <div className="wrap read">
+      <Crumbs trail={[["writing", "/writing"], [p.slug]]} />
+      <main>
+        <article className="article">
+          <div className="mono mu" style={{ display: "flex", flexWrap: "wrap", gap: "8px 20px", fontSize: 13 }}>
+            <span>{p.date}</span>
+            {p.from ? <span>Story from {p.from}</span> : <span>{p.tag}</span>}
+          </div>
+          <h1>{p.title}</h1>
+          <p className="p" style={{ fontSize: 20 }}>{p.lesson}</p>
+          {p.beats.map(([label, text]) => (
+            <div key={label} className="beat"><span className="k">{label}</span><p className="p mu">{text}</p></div>
+          ))}
+          <div style={{ borderTop: "1px solid var(--fg)", paddingTop: 20 }}>
+            <Link href="/writing" style={{ fontSize: 15 }}>← All writing</Link>
+          </div>
+        </article>
+      </main>
+    </div>
+  );
+}

@@ -1,0 +1,306 @@
+import type { ReactNode } from "react";
+
+// All site copy lives here. Text in [brackets] is a placeholder still to be filled in.
+
+export const site = {
+  name: "Devansh Palsapure",
+  domain: "devansh.studio",
+  url: "https://www.devansh.studio",
+  email: "devanshpalsapure11@gmail.com",
+  resume: "/resume.pdf",
+  github: "https://github.com/Haze-dev1",
+  linkedin: "https://www.linkedin.com/in/devansh-palsapure/",
+  x: "https://x.com/Haze_devp",
+  role: "Forward Deployed Engineer Intern at eigi.ai, building AI infrastructure.",
+  sub: "Co-founder of Daemons Build.",
+  nowMonth: "Dec 2026",
+};
+
+export const now = [
+  {
+    title: "eigi Desktop",
+    text: "The agent harness inside eigi Desktop, now out for everyone.",
+    link: { label: "eigi.ai/download", href: "https://eigi.ai/download/" },
+  },
+  {
+    title: "Olympus",
+    text: "v0.1.0 passed its security review. Packaging it for release now.",
+    link: { label: "Case study", href: "/work/olympus" },
+  },
+  {
+    title: "Open source",
+    text: "Pull requests to Omarchy and other tools I use every day.",
+    link: { label: "My pull requests", href: "https://github.com/pulls?q=author%3AHaze-dev1+is%3Apr" },
+  },
+];
+
+export const work = [
+  {
+    slug: "olympus",
+    ctx: "In progress",
+    title: "Olympus",
+    one: "One YAML file turns a Linux server you own into a connected set of AI agents and coding tools.",
+    deep: "A Go CLI. It writes each tool’s own config from one stack.yaml, pins every version in stack.lock, sends secrets over SSH instead of storing them in files, and rolls back automatically if a health check fails.",
+    stack: "Go, Docker Compose, SSH",
+  },
+  {
+    slug: "quantlabs",
+    ctx: "Raisoni Tech Hackathon 2026",
+    title: "QuantLabs",
+    one: "Describe a trading strategy in plain English and get a backtest across 2,300+ NSE/BSE stocks.",
+    deep: "Event-driven backtester with 11 built-in strategies, a news sentiment pipeline, and a portfolio rebalancer that weighs 10 signals.",
+    stack: "Python, FastAPI, React, Gemini",
+  },
+  {
+    slug: "quill-ai",
+    ctx: "Live on Firefox Add-ons",
+    title: "Quill AI",
+    one: "A Firefox extension that fills repetitive forms with AI.",
+    deep: "Reads the form on the page, works out what each field asks for, and fills it in place from your saved profile.",
+    stack: "JavaScript, CSS, AI API",
+  },
+];
+
+export type Role = { role: string; org: string; when: string; impact: string; story?: string; from: string; to?: string };
+export const roles: Role[] = [
+  { role: "Forward Deployed Engineer Intern", org: "eigi.ai", when: "Sep 2026 to present", from: "2026-09-01", impact: "Building the agent harness in eigi Desktop. Leading LRN, a Duolingo-style app that teaches investment banking: built phase one end to end on Next.js and FastAPI. Also building an AI interviewer that runs consulting case practice inside Google Meet.", story: "building-for-a-real-client" },
+  { role: "Co-founder", org: "Daemons Build", when: "Mar 2026 to present", from: "2026-03-01", impact: "An agency that builds MVPs for early-stage founders. I own architecture and delivery, from scoping to launch. [N] products shipped." },
+  { role: "NLP Pipeline Lead Intern", org: "Win Capital Funds", when: "Mar to Sep 2026", from: "2026-03-01", to: "2026-09-01", impact: "Built SSI, which turns financial news into trading signals. Built the backtesting setup that tests every strategy before real money goes in, plus an AI strategy reviewer.", story: "trading-desk-trusting-data" },
+  { role: "Founder", org: "Formos Studio", when: "2025 to present", from: "2025-01-01", impact: "My lab for privacy-first and crypto-native experiments. Zord started here." },
+];
+
+export const awards: [string, string, string][] = [
+  ["Blockchain Nexus, IIT Kanpur", "Healthcare records on a blockchain", "1st place"],
+  ["Raisoni Tech Hackathon", "[Project]", "1st place"],
+  ["Smart India Hackathon Expo", "[Project]", "3rd place"],
+  ["ETHGlobal New Delhi", "Crocengine", "Participant"],
+  ["Turbin3 Builder Program", "Zord", "Graduate"],
+  ["School of Solana, Season 8", "Solblog", "Graduate"],
+  ["Outstanding Tech Performer", "", "2025"],
+];
+
+export const archive = [
+  { name: "DevDB", what: "Vector search engine with a custom HNSW index", stack: "Rust", ctx: "Major project", url: "/projects/devdb" },
+  { name: "Zord", what: "Zero-knowledge KYC on Solana", stack: "Rust, Anchor, Arcium", ctx: "Turbin3, WIP", url: "/projects/zord" },
+  { name: "Devfetch", what: "Lists the dev tools on your machine", stack: "Rust", ctx: "Side project", url: "https://devfetch-formos-studio.vercel.app/" },
+  { name: "Anchor AMM", what: "Constant-product market maker", stack: "Anchor, Rust", ctx: "Turbin3", url: "https://github.com/Haze-dev1/Anchor_AMM" },
+  { name: "Solblog", what: "Blog with posts stored on Solana", stack: "Anchor, TypeScript", ctx: "Ackee", url: "https://solblog-haze.vercel.app/" },
+  { name: "Command me", what: "Terminal-style portfolio in the browser", stack: "TypeScript", ctx: "Side project", url: "https://devansh-haze-portfolio.vercel.app/" },
+];
+
+export const community: [role: string, org: string, detail: string][] = [
+  ["Speaker", "Get On Chain", "Talk on Solana and blockchain fundamentals"],
+  ["Sponsorship head", "Hackronyx", "3,500+ registrations"],
+  ["Mentor and judge", "Hackgenx", "Mentored teams, judged finals"],
+  ["Content and research head", "Commenzy", "Technical research and docs"],
+];
+
+export const handbook = {
+  title: "The Production Engineering Handbook",
+  href: "https://security-book-alpha.vercel.app/",
+  text: "An interactive book on production engineering: software, networking, application security, infrastructure and operations. Chapters, diagrams, quizzes and checklists. I made it with an AI model to teach myself security.",
+};
+
+// ---------- Case studies (/work) and write-ups (/projects)
+
+export type Box = [label: string, text: ReactNode, ink?: boolean];
+export type Page = {
+  slug: string;
+  kind: "work" | "projects";
+  kicker: string;
+  title: string;
+  lede: string;
+  meta: [string, ReactNode][];
+  image?: { src: string; alt: string; w: number; h: number };
+  summary?: [string, ReactNode][];
+  intro?: { title: string; text: ReactNode };
+  flow: { title: string; lanes: Box[][]; note?: string };
+  rows: { title: string; items: [ReactNode, ReactNode][] }[];
+  outro?: { title: string; paras: ReactNode[]; todo?: string[] };
+  prev: [string, string];
+  next: [string, string];
+};
+
+const gh = (href: string, label = "GitHub") => <a href={href}>{label}</a>;
+
+export const pages: Page[] = [
+  {
+    slug: "olympus",
+    kind: "work",
+    kicker: "Case study",
+    title: "Olympus",
+    lede: "One YAML file turns a Linux server you own into a connected set of AI agents and coding tools.",
+    meta: [
+      ["Role", <>Solo builder. <a href="https://github.com/Haze-dev1/Olympus">PRs welcome</a></>],
+      ["Timeline", "[Start month] to now"],
+      ["Stack", "Go, Docker Compose, SSH, systemd"],
+      ["Links", gh("https://github.com/Haze-dev1/Olympus")],
+    ],
+    summary: [
+      ["Problem", "Every AI tool installs differently, wants its own config format and port, and ends up with API keys pasted into plain-text files."],
+      ["What I built", <><b>olym</b>, a Go CLI. Describe the stack once in stack.yaml; it writes each tool’s own config, pins every version, and deploys over SSH.</>],
+      ["Status", "v0.1.0 is prepared and passed a pre-release security review with no critical or high findings. 11 tool recipes. Packaging is next."],
+    ],
+    flow: {
+      title: "How it works",
+      lanes: [
+        [["you write", "stack.yaml + stack.lock"], ["olym renders", "compose.yaml, tool configs, manifest"], ["locally", "No secrets, no server needed"]],
+        [["olym apply", "Uploads content-addressed files"], ["secrets", "Streamed over SSH into 0600 files"], ["server", "Activator runs via systemd-run", true], ["checks", "Health check fails → auto rollback"]],
+      ],
+      note: "Rendering is deterministic: the same stack.yaml and stack.lock give the same versions on any server.",
+    },
+    rows: [
+      {
+        title: "Decisions",
+        items: [
+          ["Define integrations once", "MCP servers and skills are declared once at the top of stack.yaml, then translated into each tool’s native format: Codex’s config.toml, Claude Code’s .mcp.json, OpenCode’s opencode.json, and others."],
+          ["Secrets never touch a file I render", "Keys go over SSH stdin straight into per-tool files only that tool can read. Nothing secret lands in configs, the lock file or logs."],
+          ["Private by default", "Ports bind to 127.0.0.1, and chat channels refuse to start without an allow-list."],
+          ["Recipes, not code", "Adding a tool means writing one recipe.yaml. The Go core doesn’t change."],
+          ["Safe to re-run", "apply only restarts tools whose config or secrets changed, and olym rollback undoes any deploy."],
+        ],
+      },
+      { title: "Left out of v1 on purpose", items: [["Not doing", "Creating servers, multi-server stacks, orchestrating agents at runtime, or a web dashboard. Olympus sets things up, then gets out of the way."]] },
+    ],
+    outro: { title: "What I’d do differently", paras: ["[Two or three honest lines]"] },
+    prev: ["← All work", "/#work"],
+    next: ["Next: QuantLabs →", "/work/quantlabs"],
+  },
+  {
+    slug: "quantlabs",
+    kind: "work",
+    kicker: "Case study, Raisoni Tech Hackathon 2026",
+    title: "QuantLabs",
+    lede: "Describe a trading strategy in plain English and get a backtest across 2,300+ NSE/BSE stocks.",
+    meta: [
+      ["My part", "[What you built in the team]"],
+      ["Team", "[Team size]"],
+      ["Stack", "Python, FastAPI, React, pandas, TA-Lib, Gemini"],
+      ["Links", <a href="https://quant-ecru-seven.vercel.app/">Live demo</a>],
+    ],
+    image: { src: "/work/quantlabs.png", alt: "QuantLabs strategy view: a candlestick chart of 20MICRONS with buy and sell signals, a signals table and a market sentiment panel with latest news", w: 2000, h: 1058 },
+    summary: [
+      ["Problem", "Backtesting, sentiment analysis and portfolio rebalancing are institutional tools. Most retail traders in India don’t have them."],
+      ["What we built", "A backtesting engine, a prompt-to-strategy pipeline, a news sentiment pipeline and a portfolio rebalancer, in one platform."],
+      ["Result", "[Placement at Raisoni Tech Hackathon 2026, or another number you can stand behind]"],
+    ],
+    flow: {
+      title: "How it works",
+      lanes: [
+        [["input", "Plain-English prompt"], ["LLM", "Gemini → strategy spec"], ["core", "Event-driven backtester, 11 strategies", true], ["output", "Backtest report"]],
+        [["input", "Live news"], ["NLP", "Sentiment → market regime"], ["core", "10-signal rebalancer", true], ["output", "Portfolio actions"]],
+      ],
+      note: "Rebalancer signals include HHI concentration, correlation clustering, ATR trailing stops and Kelly sizing.",
+    },
+    rows: [{ title: "Decisions", items: [["Event-driven, not vectorised", "[Why]"], ["Guarding the LLM step", "[How a prompt becomes a strategy you trust]"], ["2,300+ securities", "[Where the data comes from and how you cleaned it]"]] }],
+    outro: { title: "What I’d do differently", paras: ["[Two or three honest lines]"] },
+    prev: ["← Olympus", "/work/olympus"],
+    next: ["Next: Quill AI →", "/work/quill-ai"],
+  },
+  {
+    slug: "quill-ai",
+    kind: "work",
+    kicker: "Case study",
+    title: "Quill AI",
+    lede: "A Firefox extension that fills repetitive forms with AI.",
+    meta: [
+      ["Built", "Feb 2026"],
+      ["Context", "Minor project"],
+      ["Stack", "JavaScript, CSS, AI API"],
+      ["Links", <><a href="https://addons.mozilla.org/en-US/firefox/addon/quill-ai/">Firefox Add-ons</a>, {gh("https://github.com/Haze-dev1/Automated_autofill_Extension-Minor_project-")}</>],
+    ],
+    summary: [
+      ["Problem", "[Which forms, and who fills them again and again]"],
+      ["What I built", "An extension that reads the form on the page, works out what each field asks for, and fills it in place from your saved profile."],
+      ["Result", "[Users, rating or reviews from Firefox Add-ons]"],
+    ],
+    flow: { title: "How it works", lanes: [[["page", "Any web form"], ["parse", "Read fields and labels"], ["AI", "Match each field to your profile", true], ["fill", "Write values in place"]]] },
+    rows: [{ title: "Decisions", items: [["[Decision 1]", "[Why]"], ["[Decision 2]", "[Why]"]] }],
+    outro: { title: "What I’d do differently", paras: ["[Two or three honest lines]"] },
+    prev: ["← QuantLabs", "/work/quantlabs"],
+    next: ["All work →", "/#work"],
+  },
+  {
+    slug: "devdb",
+    kind: "projects",
+    kicker: "Technical write-up",
+    title: "DevDB",
+    lede: "A single-node, in-memory vector search engine in Rust, with its own HNSW index, metadata filtering and memory-mapped snapshots.",
+    meta: [["Stack", "Rust, ~2.1k lines"], ["Libraries", "No external ANN libraries"], ["Status", "In progress"], ["Repo", "[Link when public]"]],
+    intro: { title: "What it is", text: "RAG-style apps need fast nearest-neighbour search over embeddings, filtered by metadata, without running a distributed vector database. DevDB is an embeddable library for that, with an optional HTTP/JSON server so other languages can use it." },
+    flow: {
+      title: "How it works",
+      lanes: [
+        [["insert", "Vector + payload"], ["normalise", "Unit length, so cosine = dot product"], ["store", "Flat Vec<f32> + HNSW graph", true]],
+        [["query", "Vector + filters"], ["search", "HNSW, 4 × top_k candidates", true], ["filter", "AND over payload fields"], ["return", "Top k"]],
+        [["save", "DVDB v2 binary snapshot"], ["load", "Zero-copy mmap (v1 still readable)"]],
+      ],
+    },
+    rows: [{
+      title: "The interesting parts",
+      items: [
+        ["HNSW from scratch", "Layered proximity graph with the original paper’s defaults: m = 16, m_max0 = 2m, ef_construction = 200. A brute-force O(n) index sits beside it as the ground truth for recall."],
+        ["One flat buffer", "Every vector lives in one contiguous Vec<f32>, normalised on insert, so similarity is a dot product the compiler can auto-vectorise."],
+        ["Post-filtering", "Filters run after the graph search on 4 × top_k candidates: simple and fast, with a known weakness when a filter matches very few items."],
+        ["mmap snapshots", "A custom binary format loads with zero copies through memmap2, and older bincode snapshots still load."],
+      ],
+    }],
+    outro: {
+      title: "Status and what’s next",
+      paras: ["Working as a library and server. Side-by-side runs against Qdrant are set up but not run yet."],
+      todo: ["Heuristic neighbour selection for better recall at low ef_search", "Filter-aware graph traversal (ACORN-style)", "Deletes with tombstones and compaction", "Quantisation and a disk-resident index (DiskANN-style)"],
+    },
+    prev: ["← All projects", "/#projects"],
+    next: ["Next: Zord →", "/projects/zord"],
+  },
+  {
+    slug: "zord",
+    kind: "projects",
+    kicker: "Technical write-up",
+    title: "Zord",
+    lede: "KYC on Solana where the app learns one thing, “verified”, and never sees your documents.",
+    meta: [["Stack", "Circom, Groth16, Arcium, Anchor"], ["Context", "Turbin3, Formos Studio"], ["Status", "In progress"], ["Links", gh("https://github.com/Haze-dev1/Zord-Turbin3")]],
+    intro: { title: "The problem", text: "Every app that needs KYC asks for your passport and your PAN card, and keeps copies. Each copy is one more place your identity can leak from. Zord checks that the two documents belong to the same person, then stores only the answer on chain." },
+    flow: {
+      title: "How it works",
+      lanes: [[["1. user device", "Hash passport and PAN fields with Poseidon"], ["2. zk proof", "Circom circuit proves the hashes match the same name and date of birth"], ["3. arcium", "Compares the two hashes while they stay encrypted"], ["4. solana", "Anchor program writes verified = true to a PDA", true]]],
+      note: "Raw fields never leave the device. Only hashes, a proof and a yes or no move forward.",
+    },
+    rows: [{
+      title: "The interesting parts",
+      items: [
+        ["The circuit", "Three fields from each document go through Poseidon(3). The circuit checks both hashes against the public inputs and adds two constraints: passport name equals PAN name, passport date of birth equals PAN date of birth. If either fails, no proof exists."],
+        ["Encrypted matching with Arcium", "The match runs as an Arcium encrypted instruction. It takes both hashes encrypted, compares them inside the MPC network and returns 1 or 0, encrypted to the user. No single node sees the inputs."],
+        ["On-chain state", "One PDA per user at seeds [“kyc”, user]. It holds is_verified, a timestamp and the SHA-256 of the attestation, so anyone can check the result later without seeing what produced it."],
+      ],
+    }],
+    outro: {
+      title: "Status and what’s next",
+      paras: ["The circuit, the Arcium instruction and the Anchor program work separately. What’s left is joining them into one flow."],
+      todo: ["Verify the Groth16 proof on chain instead of trusting the attestation", "One client that runs proof, match and submit in order"],
+    },
+    prev: ["← DevDB", "/projects/devdb"],
+    next: ["All projects →", "/#projects"],
+  },
+];
+
+// ---------- Writing
+
+export type Post = { slug: string; date: string; title: string; tag: "build-log" | "deep-dive" | "story"; from?: string; lesson: string; beats: [string, string][] };
+const storyBeats: [string, string][] = [
+  ["Hook", "[Drop into one moment. A date, a screen, a number.]"],
+  ["Before", "[What you expected the job to be, and what you believed going in.]"],
+  ["The struggle", "[What you tried, what broke, and what it cost. Specific: which pipeline, which strategy, how long.]"],
+  ["The shift", "[The moment it clicked. What you did differently from then on.]"],
+  ["The lesson", "[One line someone else can use. Only one.]"],
+];
+export const posts: Post[] = [
+  { slug: "first-post", date: "[DD MMM]", title: "[First post title]", tag: "deep-dive", lesson: "[One sentence: what this post is about.]", beats: [] },
+  { slug: "trading-desk-trusting-data", date: "[DD MMM]", title: "What a trading desk taught me about trusting data", tag: "story", from: "Win Capital Funds", lesson: "[One sentence: the lesson, stated plainly.]", beats: storyBeats },
+  { slug: "building-for-a-real-client", date: "[DD MMM]", title: "Building for a real client [working title]", tag: "story", from: "eigi.ai", lesson: "[One sentence: the lesson, stated plainly.]", beats: storyBeats },
+];
+
+export const bio = [
+  "I’ve always taken things apart to see how they work. It started with hardware, then moved to software and late-night debugging. Now it’s systems people depend on: an agent harness at eigi.ai, a trading research stack at Win Capital Funds, and tools like Olympus that I build for myself first.",
+  "Most projects start with a small “what if” and grow from there. Outside work I mentor and judge at hackathons, speak about Solana, and send fixes to open source.",
+];
