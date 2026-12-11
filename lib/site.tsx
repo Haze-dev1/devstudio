@@ -325,7 +325,7 @@ export const pages: Page[] = [
 
 // A body block: a paragraph, a heading ({ h }) or a bullet list ({ list }).
 export type Block = string | { h: string } | { list: string[] };
-export type Post = { slug: string; date: string; title: string; tag: "build-log" | "deep-dive" | "story"; from?: string; lesson: string; beats: [string, string][]; body?: Block[] };
+export type Post = { slug: string; date: string; title: string; tag: "deep-dive" | "story"; from?: string; lesson: string; beats: [string, string][]; body?: Block[] };
 export const posts: Post[] = [
   { slug: "first-post", date: "[DD MMM]", title: "[First post title]", tag: "deep-dive", lesson: "[One sentence: what this post is about.]", beats: [] },
   {

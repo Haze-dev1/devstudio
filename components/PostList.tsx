@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { Post } from "@/lib/site";
 
-const tags = ["all", "build-log", "deep-dive", "story"] as const;
+const tags = ["all", "deep-dive", "story"] as const;
 
 export default function PostList({ posts }: { posts: Omit<Post, "beats" | "body">[] }) {
   const [tag, setTag] = useState<string>("all");
